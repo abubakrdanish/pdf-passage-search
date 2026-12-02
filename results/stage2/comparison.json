@@ -1,0 +1,1034 @@
+{
+ "classifier_sha256": "5e511f14215361aa2720064ebc6baae4190ba9f8fff68762e21e780dca454e50",
+ "full": {
+  "pymupdf_default": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 1000,
+   "not_intact": 213,
+   "not_intact_rate": 0.213,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 114,
+    "garbled:ligature_or_unicode": 44,
+    "reading_order": 14,
+    "garbled:glyph": 11,
+    "garbled:spacing": 9,
+    "inserted_text": 9,
+    "chunk_boundary": 5,
+    "not_in_pdf_text": 4,
+    "garbled:encoding_partial": 1,
+    "no_text_layer": 1,
+    "table_figure": 1
+   },
+   "recall_at_1": 0.951,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9667,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 31,
+    "lt_50": 56,
+    "lt_200": 210,
+    "lt_500": 543,
+    "p1": 208,
+    "p5": 815,
+    "p10": 1304,
+    "p50": 3413,
+    "p90": 5753,
+    "mean": 3507
+   },
+   "passages": 86308,
+   "index_bytes": 119211044,
+   "extraction": {
+    "config": "pymupdf_default",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.5,
+    "sum_per_article_seconds": 145.0,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_dehyph": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 1000,
+   "not_intact": 119,
+   "not_intact_rate": 0.119,
+   "breakdown": {
+    "garbled:ligature_or_unicode": 47,
+    "garbled:spacing": 21,
+    "reading_order": 14,
+    "garbled:glyph": 11,
+    "inserted_text": 9,
+    "chunk_boundary": 8,
+    "not_in_pdf_text": 4,
+    "garbled:line_end_hyphenation": 2,
+    "garbled:encoding_partial": 1,
+    "no_text_layer": 1,
+    "table_figure": 1
+   },
+   "recall_at_1": 0.957,
+   "recall_at_10": 0.989,
+   "mrr_at_100": 0.9703,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 31,
+    "lt_50": 56,
+    "lt_200": 210,
+    "lt_500": 543,
+    "p1": 208,
+    "p5": 814,
+    "p10": 1302,
+    "p50": 3407,
+    "p90": 5745,
+    "mean": 3502
+   },
+   "passages": 85765,
+   "index_bytes": 118021113,
+   "extraction": {
+    "config": "pymupdf_dehyph",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.3,
+    "sum_per_article_seconds": 143.7,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_fold": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 1000,
+   "not_intact": 170,
+   "not_intact_rate": 0.17,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 114,
+    "reading_order": 14,
+    "garbled:glyph": 11,
+    "garbled:spacing": 9,
+    "inserted_text": 9,
+    "chunk_boundary": 6,
+    "not_in_pdf_text": 4,
+    "garbled:encoding_partial": 1,
+    "no_text_layer": 1,
+    "table_figure": 1
+   },
+   "recall_at_1": 0.953,
+   "recall_at_10": 0.992,
+   "mrr_at_100": 0.9686,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 31,
+    "lt_50": 56,
+    "lt_200": 210,
+    "lt_500": 543,
+    "p1": 208,
+    "p5": 815,
+    "p10": 1306,
+    "p50": 3415,
+    "p90": 5758,
+    "mean": 3510
+   },
+   "passages": 86325,
+   "index_bytes": 119073265,
+   "extraction": {
+    "config": "pymupdf_fold",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.1,
+    "sum_per_article_seconds": 142.2,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_dehyph_fold": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 1000,
+   "not_intact": 73,
+   "not_intact_rate": 0.073,
+   "breakdown": {
+    "garbled:spacing": 21,
+    "reading_order": 14,
+    "garbled:glyph": 11,
+    "chunk_boundary": 9,
+    "inserted_text": 9,
+    "not_in_pdf_text": 4,
+    "garbled:line_end_hyphenation": 2,
+    "garbled:encoding_partial": 1,
+    "no_text_layer": 1,
+    "table_figure": 1
+   },
+   "recall_at_1": 0.96,
+   "recall_at_10": 0.991,
+   "mrr_at_100": 0.9727,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 31,
+    "lt_50": 56,
+    "lt_200": 210,
+    "lt_500": 543,
+    "p1": 208,
+    "p5": 814,
+    "p10": 1303,
+    "p50": 3411,
+    "p90": 5748,
+    "mean": 3504
+   },
+   "passages": 85785,
+   "index_bytes": 117874829,
+   "extraction": {
+    "config": "pymupdf_dehyph_fold",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.2,
+    "sum_per_article_seconds": 143.2,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_sort": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 1000,
+   "not_intact": 233,
+   "not_intact_rate": 0.233,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 109,
+    "garbled:ligature_or_unicode": 41,
+    "reading_order": 26,
+    "inserted_text": 18,
+    "garbled:glyph": 14,
+    "garbled:spacing": 8,
+    "not_in_pdf_text": 6,
+    "table_figure": 5,
+    "chunk_boundary": 3,
+    "garbled:encoding_partial": 2,
+    "no_text_layer": 1
+   },
+   "recall_at_1": 0.946,
+   "recall_at_10": 0.988,
+   "mrr_at_100": 0.9632,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 31,
+    "lt_50": 56,
+    "lt_200": 210,
+    "lt_500": 543,
+    "p1": 208,
+    "p5": 815,
+    "p10": 1304,
+    "p50": 3413,
+    "p90": 5753,
+    "mean": 3507
+   },
+   "passages": 86013,
+   "index_bytes": 119336519,
+   "extraction": {
+    "config": "pymupdf_sort",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.2,
+    "sum_per_article_seconds": 142.5,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pdfplumber": {
+   "library": "pdfplumber 0.11.11",
+   "phrases": 1000,
+   "not_intact": 789,
+   "not_intact_rate": 0.789,
+   "breakdown": {
+    "inserted_text": 246,
+    "garbled:spacing": 187,
+    "not_in_pdf_text": 145,
+    "reading_order": 117,
+    "garbled:glyph": 32,
+    "table_figure": 16,
+    "garbled:line_end_hyphenation": 15,
+    "garbled:encoding_partial": 11,
+    "chunk_boundary": 11,
+    "garbled:encoding": 8,
+    "no_text_layer": 1
+   },
+   "recall_at_1": 0.691,
+   "recall_at_10": 0.719,
+   "mrr_at_100": 0.7018,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 30,
+    "lt_50": 54,
+    "lt_200": 199,
+    "lt_500": 498,
+    "p1": 221,
+    "p5": 854,
+    "p10": 1369,
+    "p50": 3493,
+    "p90": 5784,
+    "mean": 3584
+   },
+   "passages": 82724,
+   "index_bytes": 128481068,
+   "extraction": {
+    "config": "pdfplumber",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 320.5,
+    "sum_per_article_seconds": 2396.5,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pdfminer": {
+   "library": "pdfminer.six 20260107",
+   "phrases": 1000,
+   "not_intact": 230,
+   "not_intact_rate": 0.23,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 109,
+    "garbled:ligature_or_unicode": 42,
+    "reading_order": 27,
+    "inserted_text": 15,
+    "table_figure": 10,
+    "garbled:glyph": 9,
+    "not_in_pdf_text": 7,
+    "chunk_boundary": 5,
+    "garbled:spacing": 4,
+    "garbled:encoding_partial": 1,
+    "no_text_layer": 1
+   },
+   "recall_at_1": 0.947,
+   "recall_at_10": 0.983,
+   "mrr_at_100": 0.9621,
+   "chars_per_page": {
+    "pages": 21974,
+    "zero": 30,
+    "lt_50": 72,
+    "lt_200": 212,
+    "lt_500": 544,
+    "p1": 206,
+    "p5": 807,
+    "p10": 1294,
+    "p50": 3409,
+    "p90": 5750,
+    "mean": 3501
+   },
+   "passages": 91923,
+   "index_bytes": 67140377,
+   "extraction": {
+    "config": "pdfminer",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 201.7,
+    "sum_per_article_seconds": 1467.1,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  }
+ },
+ "subsample": {
+  "pymupdf_default": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 300,
+   "not_intact": 61,
+   "not_intact_rate": 0.2033,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 32,
+    "garbled:ligature_or_unicode": 12,
+    "reading_order": 7,
+    "inserted_text": 4,
+    "garbled:spacing": 2,
+    "chunk_boundary": 1,
+    "garbled:encoding_partial": 1,
+    "garbled:glyph": 1,
+    "not_in_pdf_text": 1
+   },
+   "recall_at_1": 0.9667,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9772,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 40,
+    "lt_500": 89,
+    "p1": 171,
+    "p5": 800,
+    "p10": 1302,
+    "p50": 3415,
+    "p90": 5642,
+    "mean": 3469
+   },
+   "passages": 13267,
+   "index_bytes": 19161090,
+   "extraction": {
+    "config": "pymupdf_default",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.5,
+    "sum_per_article_seconds": 145.0,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_dehyph": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 300,
+   "not_intact": 35,
+   "not_intact_rate": 0.1167,
+   "breakdown": {
+    "garbled:ligature_or_unicode": 13,
+    "reading_order": 7,
+    "garbled:spacing": 5,
+    "inserted_text": 4,
+    "chunk_boundary": 2,
+    "garbled:encoding_partial": 1,
+    "garbled:glyph": 1,
+    "garbled:line_end_hyphenation": 1,
+    "not_in_pdf_text": 1
+   },
+   "recall_at_1": 0.9667,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9767,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 40,
+    "lt_500": 89,
+    "p1": 171,
+    "p5": 800,
+    "p10": 1302,
+    "p50": 3410,
+    "p90": 5633,
+    "mean": 3463
+   },
+   "passages": 13175,
+   "index_bytes": 18956082,
+   "extraction": {
+    "config": "pymupdf_dehyph",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.3,
+    "sum_per_article_seconds": 143.7,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_fold": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 300,
+   "not_intact": 50,
+   "not_intact_rate": 0.1667,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 32,
+    "reading_order": 7,
+    "inserted_text": 4,
+    "garbled:spacing": 2,
+    "chunk_boundary": 2,
+    "garbled:encoding_partial": 1,
+    "garbled:glyph": 1,
+    "not_in_pdf_text": 1
+   },
+   "recall_at_1": 0.97,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9789,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 40,
+    "lt_500": 89,
+    "p1": 171,
+    "p5": 802,
+    "p10": 1303,
+    "p50": 3416,
+    "p90": 5654,
+    "mean": 3472
+   },
+   "passages": 13270,
+   "index_bytes": 19141036,
+   "extraction": {
+    "config": "pymupdf_fold",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.1,
+    "sum_per_article_seconds": 142.2,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_dehyph_fold": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 300,
+   "not_intact": 23,
+   "not_intact_rate": 0.0767,
+   "breakdown": {
+    "reading_order": 7,
+    "garbled:spacing": 5,
+    "inserted_text": 4,
+    "chunk_boundary": 3,
+    "garbled:encoding_partial": 1,
+    "garbled:glyph": 1,
+    "garbled:line_end_hyphenation": 1,
+    "not_in_pdf_text": 1
+   },
+   "recall_at_1": 0.9667,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9767,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 40,
+    "lt_500": 89,
+    "p1": 171,
+    "p5": 802,
+    "p10": 1303,
+    "p50": 3412,
+    "p90": 5638,
+    "mean": 3467
+   },
+   "passages": 13177,
+   "index_bytes": 18932099,
+   "extraction": {
+    "config": "pymupdf_dehyph_fold",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.2,
+    "sum_per_article_seconds": 143.2,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pymupdf_sort": {
+   "library": "PyMuPDF 2.2",
+   "phrases": 300,
+   "not_intact": 68,
+   "not_intact_rate": 0.2267,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 31,
+    "reading_order": 15,
+    "garbled:ligature_or_unicode": 10,
+    "inserted_text": 4,
+    "garbled:encoding_partial": 2,
+    "not_in_pdf_text": 2,
+    "chunk_boundary": 1,
+    "garbled:glyph": 1,
+    "table_figure": 1,
+    "garbled:spacing": 1
+   },
+   "recall_at_1": 0.9633,
+   "recall_at_10": 0.9867,
+   "mrr_at_100": 0.9744,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 40,
+    "lt_500": 89,
+    "p1": 171,
+    "p5": 800,
+    "p10": 1302,
+    "p50": 3415,
+    "p90": 5642,
+    "mean": 3469
+   },
+   "passages": 13227,
+   "index_bytes": 19233195,
+   "extraction": {
+    "config": "pymupdf_sort",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 18.2,
+    "sum_per_article_seconds": 142.5,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pdfplumber": {
+   "library": "pdfplumber 0.11.11",
+   "phrases": 300,
+   "not_intact": 237,
+   "not_intact_rate": 0.79,
+   "breakdown": {
+    "inserted_text": 74,
+    "garbled:spacing": 54,
+    "reading_order": 44,
+    "not_in_pdf_text": 41,
+    "garbled:glyph": 10,
+    "garbled:encoding_partial": 5,
+    "table_figure": 3,
+    "garbled:line_end_hyphenation": 3,
+    "garbled:encoding": 2,
+    "chunk_boundary": 1
+   },
+   "recall_at_1": 0.71,
+   "recall_at_10": 0.73,
+   "mrr_at_100": 0.7189,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 6,
+    "lt_200": 38,
+    "lt_500": 79,
+    "p1": 177,
+    "p5": 835,
+    "p10": 1402,
+    "p50": 3550,
+    "p90": 5716,
+    "mean": 3596
+   },
+   "passages": 12462,
+   "index_bytes": 21033958,
+   "extraction": {
+    "config": "pdfplumber",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 320.5,
+    "sum_per_article_seconds": 2396.5,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "pdfminer": {
+   "library": "pdfminer.six 20260107",
+   "phrases": 300,
+   "not_intact": 64,
+   "not_intact_rate": 0.2133,
+   "breakdown": {
+    "garbled:line_end_hyphenation": 31,
+    "garbled:ligature_or_unicode": 11,
+    "reading_order": 10,
+    "inserted_text": 5,
+    "garbled:glyph": 2,
+    "table_figure": 2,
+    "garbled:encoding_partial": 1,
+    "chunk_boundary": 1,
+    "not_in_pdf_text": 1
+   },
+   "recall_at_1": 0.9633,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.974,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 0,
+    "lt_50": 9,
+    "lt_200": 44,
+    "lt_500": 91,
+    "p1": 148,
+    "p5": 772,
+    "p10": 1295,
+    "p50": 3415,
+    "p90": 5655,
+    "mean": 3465
+   },
+   "passages": 14021,
+   "index_bytes": 2713043,
+   "extraction": {
+    "config": "pdfminer",
+    "articles": 1924,
+    "workers": 8,
+    "wall_seconds": 201.7,
+    "sum_per_article_seconds": 1467.1,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  },
+  "docling": {
+   "library": "Docling 2.155.0",
+   "phrases": 300,
+   "not_intact": 13,
+   "not_intact_rate": 0.0433,
+   "breakdown": {
+    "garbled:spacing": 5,
+    "reading_order": 4,
+    "garbled:line_end_hyphenation": 2,
+    "garbled:encoding_partial": 1,
+    "garbled:glyph": 1
+   },
+   "recall_at_1": 0.9867,
+   "recall_at_10": 0.9967,
+   "mrr_at_100": 0.9911,
+   "chars_per_page": {
+    "pages": 3401,
+    "zero": 13,
+    "lt_50": 33,
+    "lt_200": 61,
+    "lt_500": 125,
+    "p1": 54,
+    "p5": 657,
+    "p10": 1234,
+    "p50": 3421,
+    "p90": 5614,
+    "mean": 3444
+   },
+   "passages": 13273,
+   "index_bytes": 18504355,
+   "extraction": {
+    "config": "docling",
+    "articles": 300,
+    "workers": 1,
+    "wall_seconds": 1295.6,
+    "sum_per_article_seconds": 1295.5,
+    "errors": 0,
+    "hardware": "Apple M4 (10 cores), 24 GB RAM"
+   }
+  }
+ },
+ "vs_baseline_full": {
+  "pymupdf_dehyph": {
+   "not_intact_rate": [
+    -0.094,
+    -0.114,
+    -0.075
+   ],
+   "recall_at_1": [
+    0.006,
+    -0.001,
+    0.013
+   ],
+   "recall_at_10": [
+    -0.001,
+    -0.003,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0036,
+    -0.0005,
+    0.0079
+   ]
+  },
+  "pymupdf_fold": {
+   "not_intact_rate": [
+    -0.043,
+    -0.056,
+    -0.031
+   ],
+   "recall_at_1": [
+    0.002,
+    0.0,
+    0.005
+   ],
+   "recall_at_10": [
+    0.002,
+    0.0,
+    0.005
+   ],
+   "mrr_at_100": [
+    0.0019,
+    0.0,
+    0.0048
+   ]
+  },
+  "pymupdf_dehyph_fold": {
+   "not_intact_rate": [
+    -0.14,
+    -0.164,
+    -0.117
+   ],
+   "recall_at_1": [
+    0.009,
+    0.002,
+    0.017
+   ],
+   "recall_at_10": [
+    0.001,
+    -0.002,
+    0.005
+   ],
+   "mrr_at_100": [
+    0.006,
+    0.0012,
+    0.0112
+   ]
+  },
+  "pymupdf_sort": {
+   "not_intact_rate": [
+    0.02,
+    0.012,
+    0.029
+   ],
+   "recall_at_1": [
+    -0.005,
+    -0.015,
+    0.004
+   ],
+   "recall_at_10": [
+    -0.002,
+    -0.006,
+    0.002
+   ],
+   "mrr_at_100": [
+    -0.0035,
+    -0.0098,
+    0.0026
+   ]
+  },
+  "pdfplumber": {
+   "not_intact_rate": [
+    0.576,
+    0.544,
+    0.607
+   ],
+   "recall_at_1": [
+    -0.26,
+    -0.291,
+    -0.23
+   ],
+   "recall_at_10": [
+    -0.271,
+    -0.299,
+    -0.243
+   ],
+   "mrr_at_100": [
+    -0.2649,
+    -0.2938,
+    -0.2367
+   ]
+  },
+  "pdfminer": {
+   "not_intact_rate": [
+    0.017,
+    0.006,
+    0.029
+   ],
+   "recall_at_1": [
+    -0.004,
+    -0.015,
+    0.007
+   ],
+   "recall_at_10": [
+    -0.007,
+    -0.014,
+    -0.001
+   ],
+   "mrr_at_100": [
+    -0.0046,
+    -0.0128,
+    0.0035
+   ]
+  }
+ },
+ "vs_baseline_subsample": {
+  "pymupdf_dehyph": {
+   "not_intact_rate": [
+    -0.0867,
+    -0.1233,
+    -0.05
+   ],
+   "recall_at_1": [
+    0.0,
+    -0.01,
+    0.01
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    -0.0006,
+    -0.0078,
+    0.0056
+   ]
+  },
+  "pymupdf_fold": {
+   "not_intact_rate": [
+    -0.0367,
+    -0.06,
+    -0.0167
+   ],
+   "recall_at_1": [
+    0.0033,
+    0.0,
+    0.01
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0017,
+    0.0,
+    0.005
+   ]
+  },
+  "pymupdf_dehyph_fold": {
+   "not_intact_rate": [
+    -0.1267,
+    -0.1667,
+    -0.0867
+   ],
+   "recall_at_1": [
+    0.0,
+    -0.01,
+    0.01
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    -0.0006,
+    -0.0078,
+    0.005
+   ]
+  },
+  "pymupdf_sort": {
+   "not_intact_rate": [
+    0.0233,
+    0.0067,
+    0.04
+   ],
+   "recall_at_1": [
+    -0.0033,
+    -0.02,
+    0.0133
+   ],
+   "recall_at_10": [
+    -0.0033,
+    -0.01,
+    0.0
+   ],
+   "mrr_at_100": [
+    -0.0028,
+    -0.0144,
+    0.0078
+   ]
+  },
+  "pdfplumber": {
+   "not_intact_rate": [
+    0.5867,
+    0.53,
+    0.6433
+   ],
+   "recall_at_1": [
+    -0.2567,
+    -0.31,
+    -0.2033
+   ],
+   "recall_at_10": [
+    -0.26,
+    -0.31,
+    -0.21
+   ],
+   "mrr_at_100": [
+    -0.2583,
+    -0.3106,
+    -0.2067
+   ]
+  },
+  "pdfminer": {
+   "not_intact_rate": [
+    0.01,
+    -0.0067,
+    0.0267
+   ],
+   "recall_at_1": [
+    -0.0033,
+    -0.0233,
+    0.0167
+   ],
+   "recall_at_10": [
+    0.0,
+    -0.0133,
+    0.0133
+   ],
+   "mrr_at_100": [
+    -0.0032,
+    -0.0188,
+    0.0123
+   ]
+  },
+  "docling": {
+   "not_intact_rate": [
+    -0.16,
+    -0.2067,
+    -0.1133
+   ],
+   "recall_at_1": [
+    0.02,
+    0.0033,
+    0.04
+   ],
+   "recall_at_10": [
+    0.0067,
+    -0.0067,
+    0.02
+   ],
+   "mrr_at_100": [
+    0.0139,
+    0.0,
+    0.03
+   ]
+  }
+ },
+ "transitions_full": {
+  "pymupdf_dehyph": {
+   "repaired": 102,
+   "introduced": 8,
+   "net_repaired": 94
+  },
+  "pymupdf_fold": {
+   "repaired": 43,
+   "introduced": 0,
+   "net_repaired": 43
+  },
+  "pymupdf_dehyph_fold": {
+   "repaired": 148,
+   "introduced": 8,
+   "net_repaired": 140
+  },
+  "pymupdf_sort": {
+   "repaired": 0,
+   "introduced": 20,
+   "net_repaired": -20
+  },
+  "pdfplumber": {
+   "repaired": 8,
+   "introduced": 584,
+   "net_repaired": -576
+  },
+  "pdfminer": {
+   "repaired": 9,
+   "introduced": 26,
+   "net_repaired": -17
+  }
+ },
+ "transitions_subsample": {
+  "pymupdf_dehyph": {
+   "repaired": 29,
+   "introduced": 3,
+   "net_repaired": 26
+  },
+  "pymupdf_fold": {
+   "repaired": 11,
+   "introduced": 0,
+   "net_repaired": 11
+  },
+  "pymupdf_dehyph_fold": {
+   "repaired": 41,
+   "introduced": 3,
+   "net_repaired": 38
+  },
+  "pymupdf_sort": {
+   "repaired": 0,
+   "introduced": 7,
+   "net_repaired": -7
+  },
+  "pdfplumber": {
+   "repaired": 2,
+   "introduced": 178,
+   "net_repaired": -176
+  },
+  "pdfminer": {
+   "repaired": 2,
+   "introduced": 5,
+   "net_repaired": -3
+  },
+  "docling": {
+   "repaired": 53,
+   "introduced": 5,
+   "net_repaired": 48
+  }
+ }
+}

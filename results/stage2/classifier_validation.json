@@ -1,0 +1,45 @@
+{
+ "classifier_sha256": "5e511f14215361aa2720064ebc6baae4190ba9f8fff68762e21e780dca454e50",
+ "n": 50,
+ "agree": 48,
+ "per_category": {
+  "garbled:ligature_or_unicode": {
+   "manual_n": 8,
+   "auto_n": 8,
+   "agree": 8,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "garbled:line_end_hyphenation": {
+   "manual_n": 37,
+   "auto_n": 37,
+   "agree": 37,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "garbled:spacing": {
+   "manual_n": 1,
+   "auto_n": 1,
+   "agree": 1,
+   "recall": 1.0,
+   "precision": 1.0
+  },
+  "inserted_text": {
+   "manual_n": 2,
+   "auto_n": 0,
+   "agree": 0,
+   "recall": 0.0,
+   "precision": null
+  },
+  "reading_order": {
+   "manual_n": 2,
+   "auto_n": 4,
+   "agree": 2,
+   "recall": 1.0,
+   "precision": 0.5
+  }
+ },
+ "confusion": {
+  "inserted_text -> reading_order": 2
+ }
+}

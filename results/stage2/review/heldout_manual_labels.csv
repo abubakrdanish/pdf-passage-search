@@ -1,0 +1,51 @@
+n,key,manual_category,evidence
+1,PMC10147447.1,garbled:line_end_hyphenation,im- pacts
+2,PMC7231782.1,garbled:ligature_or_unicode,modiﬁed
+3,PMC10371562.1,garbled:line_end_hyphenation,au- thors
+4,PMC10360351.1,garbled:line_end_hyphenation,sta­ bility (soft hyphen)
+5,PMC6840971.1,garbled:line_end_hyphenation,coun­ tries
+6,PMC7798116.1,garbled:line_end_hyphenation,con- structed
+7,PMC13710741.1,garbled:ligature_or_unicode,efﬁcient
+8,PMC12602872.1,garbled:line_end_hyphenation,deter­ mine
+9,PMC11554199.1,garbled:line_end_hyphenation,under- lying
+10,PMC4329339.1,garbled:line_end_hyphenation,im­ prove
+11,PMC13035544.1,garbled:line_end_hyphenation,geom- etry
+12,PMC10491300.1,garbled:line_end_hyphenation,out- breaks
+13,PMC7102231.1,garbled:spacing,identiﬁ ed: ligature plus a split; spacing is the last normalisation needed
+14,PMC7464058.1,garbled:line_end_hyphenation,Ein­ druck
+15,PMC2112023.1,garbled:line_end_hyphenation,character- ized
+16,PMC7937509.1,inserted_text,"page footer/header (4/11 https://doi.org/... immunenetwork.org) between 'S, M,' and 'and N'"
+17,PMC2639406.1,garbled:ligature_or_unicode,"conﬁdent, efﬁcacy"
+18,PMC13469463.1,garbled:line_end_hyphenation,over- head
+19,PMC7015627.1,garbled:line_end_hyphenation,tu- mor
+20,PMC12645361.1,garbled:line_end_hyphenation,knowl- edge
+21,PMC13511115.1,garbled:line_end_hyphenation,localiza- tion
+22,PMC10973370.1,garbled:line_end_hyphenation,pur- poses
+23,PMC9563752.1,garbled:ligature_or_unicode,ﬂow
+24,PMC12207095.1,garbled:line_end_hyphenation,"vari­ ance, analy­ ses"
+25,PMC7285252.1,garbled:line_end_hyphenation,trans- plantation
+26,PMC13029899.1,garbled:line_end_hyphenation,di- rect
+27,PMC6313996.1,garbled:ligature_or_unicode,aﬀecting
+28,PMC13402915.1,garbled:line_end_hyphenation,mea­ surements
+29,PMC4359762.1,reading_order,figure caption and page footer placed between 'EC and' and 'EO conditions but'
+30,PMC7327688.1,garbled:line_end_hyphenation,pul- monary
+31,PMC4847272.1,garbled:line_end_hyphenation,contrib- ute
+32,PMC8212744.1,garbled:line_end_hyphenation,dif- ferences
+33,PMC5728553.1,garbled:line_end_hyphenation,sur- vival
+34,PMC4161861.1,garbled:line_end_hyphenation,re- lationship
+35,PMC5887793.1,garbled:line_end_hyphenation,rest­ ing
+36,PMC13731945.1,garbled:line_end_hyphenation,as­ semblage
+37,PMC10952032.1,garbled:ligature_or_unicode,ﬁve
+38,PMC3922839.1,garbled:line_end_hyphenation,infor- mation
+39,PMC3138051.1,garbled:line_end_hyphenation,con- traction + deﬁned
+40,PMC9663952.1,garbled:line_end_hyphenation,ther­ apy
+41,PMC4974475.1,garbled:ligature_or_unicode,"Pfafﬁan, ﬁlling"
+42,PMC4827697.1,garbled:line_end_hyphenation,manifesta- tions + classiﬁed
+43,PMC10054222.2,garbled:line_end_hyphenation,ascertain- ing
+44,PMC4132364.1,garbled:line_end_hyphenation,perfor- mance
+45,PMC6383874.1,reading_order,a results table sits between 'amplitude fits are repeated' and 'computing the DP normalisations'
+46,PMC9407597.1,garbled:line_end_hyphenation,inhibit- ing
+47,PMC8150477.1,inserted_text,corresponding-author footnote between '(and many' and 'more in online archives'
+48,PMC5175061.1,garbled:line_end_hyphenation,au- diogram
+49,PMC7662360.1,garbled:ligature_or_unicode,aﬀord
+50,PMC5248987.1,garbled:line_end_hyphenation,(Supple- mentary

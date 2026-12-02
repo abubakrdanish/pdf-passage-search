@@ -4,6 +4,8 @@
 **But 213 of those 1,000 quotes (21.3%) did not survive PDF text extraction intact.** Most were line-end hyphenation (114) and ligatures (44); some glyph errors change meaning (`μg/ml` became `mg/ml`). BM25 papered over almost all of it: after manual review, **0 of the 10 misses were ranking failures**. 7 were extraction failures and 3 were text the PDF doesn't contain.
 **7 of 1,924 articles (0.4%) are effectively unsearchable** (all image-only scans with no text layer). A further 89 (4.6%), mostly 19th- and early-20th-century scans, have no independent ground truth, so their text quality is only estimated.
 
+> **Stage 2 update: the 21.3% is mostly a default-configuration result, not a property of the PDFs.** With the same PDFs, quotes, chunker and a frozen, held-out-validated classifier, turning on two PyMuPDF settings (de-hyphenation and Unicode folding) cuts it from **213 to 73 of 1,000 (7.3%)**. Docling gets to 4.3% on a 300-article subsample. What survives is the residual that belongs to the PDFs. De-hyphenation is not free: it destroys 11% of the real hyphens it touches (`COVID-19` becomes `covid19`). Details in [Stage 2](#stage-2-which-pdf-extractor-loses-the-least-text). The stage-1 numbers below are unchanged and remain correct for PyMuPDF's default settings.
+
 ![Failure categories](results/failure_categories.png)
 
 ---
@@ -307,6 +309,103 @@ This section supersedes the front end's "typo tolerance on by default" behaviour
 Both remain far under the 100 ms budget.
 
 **Screenshots:** [docs/screenshots/ranking_fallback_results_light.png](docs/screenshots/ranking_fallback_results_light.png), [docs/screenshots/ranking_fallback_dropdown_dark.png](docs/screenshots/ranking_fallback_dropdown_dark.png), [docs/screenshots/ranking_china_exact_light.png](docs/screenshots/ranking_china_exact_light.png).
+
+## Stage 2: which PDF extractor loses the least text?
+
+**Question.** Is stage 1's 21.3% a property of the PDFs, or of PyMuPDF's default configuration? And does fixing it introduce new damage?
+
+**Verdict.** **Mostly configuration.** Two PyMuPDF settings take the non-intact rate from **21.3% to 7.3%** (213 → 73 of 1,000; difference −14.0 points, 95% CI −16.4 to −11.7). That is below the pre-registered "less than half of baseline" line (10.65%), so by the rule written before any result, stage 1's headline was a configuration result. About a third of it (73 of 213) survives even with both settings. That residual (spacing, reading order, glyph substitution, headers injected mid-sentence) is the part that belongs to the PDFs.
+
+**Method.** Everything is fixed except extraction:
+
+- the same 1,924 PDFs, with nothing downloaded;
+- the same 1,000 Eval B quotes from the publishers' JATS XML;
+- stage 1's chunker, unchanged;
+- one BM25 index per configuration, using stage 1's mapping.
+
+The comparison was pre-registered in [PREREGISTRATION_STAGE2.md](PREREGISTRATION_STAGE2.md) (SHA-256 recorded before any result in [results/stage2/preregistration.sha256](results/stage2/preregistration.sha256); not edited since). The baseline reproduces stage 1 **byte for byte**: identical `passages.jsonl` and `pages.jsonl`, 213 of 1,000. Hardware: Apple M4, 24 GB.
+
+**The classifier, fixed first.**
+
+- **What changed.** Stage 1's reading-order rule fired on any 70% token overlap, so it also caught broken encodings, injected headers and XML/PDF wording differences. Version 2 ([scripts/stage2/classifier.py](scripts/stage2/classifier.py)) demands positive evidence. The quote must split into a few verbatim fragments that cover at least 80% of it and are present in the extracted text. Fragments in order with gaps of 20 tokens or fewer count as *inserted text*; larger or out-of-order gaps count as *reading order*; if no such fragments exist, the text is *not in the PDF*. It also adds a local encoding check and a window-level glyph check.
+- **How it was built.** Only on development cases: the 42 stage-1 cases already seen, plus 30 new ones.
+- **Frozen before validation.** It was frozen (SHA-256 `5e511f14…`, [results/stage2/classifier.sha256](results/stage2/classifier.sha256)) **before** the held-out sample was opened and before any library was compared. It was not changed afterwards.
+- **Validation.** 50 held-out cases were labelled by hand before the classifier ran on them. **The classifier agreed on 48 of 50 (96%)**:
+
+| Category (manual) | Cases | Agreed |
+|---|---|---|
+| Line-end hyphenation | 37 | 37 |
+| Ligature / Unicode | 8 | 8 |
+| Spacing | 1 | 1 |
+| Reading order | 2 | 2 |
+| Inserted text | 2 | **0**: both called reading order (a ~22-token page footer and a ~40-token footnote exceed the 20-token gap limit) |
+
+- **Limits of the validation.** It covers PyMuPDF-default output only. The two interruption categories rest on 2 cases each and confuse each other, so read "inserted text" and "reading order" as one family. For pdfplumber, whose default reads two-column pages line by line across both columns, most of that interleaving lands in "inserted text".
+
+**Results, full corpus** (1,000 quotes; differences against the baseline from a paired bootstrap; per-phrase data in [results/stage2/](results/stage2/)):
+
+| Configuration | Version | Not intact | Main failure types | R@1 | R@10 | MRR | Extraction (8 workers) |
+|---|---|---|---|---|---|---|---|
+| PyMuPDF default (stage 1) | 2.2 | **213 (21.3%)** | hyphenation 114, ligature 44, reading order 14, glyph 11, spacing 9, inserted 9 | 0.951 | 0.990 | 0.967 | 18.5 s (6.6 ms/page) |
+| + de-hyphenation | 2.2 | 119 (11.9%) | ligature 47, spacing 21, reading order 14, glyph 11 | 0.957 | 0.989 | 0.970 | 18.3 s |
+| + Unicode folding | 2.2 | 170 (17.0%) | hyphenation 114, reading order 14, glyph 11 | 0.953 | 0.992 | 0.969 | 18.1 s |
+| **+ both** | 2.2 | **73 (7.3%)** | spacing 21, reading order 14, glyph 11, chunk boundary 9, inserted 9 | **0.960** | 0.991 | **0.973** | 18.2 s |
+| `sort=True` | 2.2 | 233 (23.3%) | hyphenation 109, ligature 41, reading order 26, inserted 18 | 0.946 | 0.988 | 0.963 | 18.2 s |
+| pdfminer.six | 20260107 | 230 (23.0%) | hyphenation 109, ligature 42, reading order 27, inserted 15, table 10 | 0.947 | 0.983 | 0.962 | 201.7 s (67 ms/page) |
+| pdfplumber | 0.11.11 | **789 (78.9%)** | inserted 246, spacing 187, not in text 145, reading order 117 | **0.691** | **0.719** | **0.702** | 320.5 s (109 ms/page) |
+
+- **Settings.** De-hyphenation alone: −9.4 points (CI −11.4 to −7.5). Folding alone: −4.3 (−5.6 to −3.1). `sort=True` is *worse*: +2.0 (+1.2 to +2.9).
+- **pdfminer** is slightly worse than PyMuPDF's default: +1.7 points (+0.6 to +2.9).
+- **pdfplumber's default** `extract_text()` drops inter-word spaces (`followwithhighlikelihood…`) and reads two-column pages straight across. It loses Recall@10 by 27 points.
+- **Retrieval barely moves** for every configuration except pdfplumber. With both settings, R@1 rises 0.009 (CI +0.002 to +0.017) and R@10 shows no detectable difference. This is stage 1's finding again: BM25 tolerates damage that exact strings do not.
+
+**Results, 300-article subsample, including Docling.** Docling 2.155.0, with OCR off (this stage has no OCR) and table structure on, ran at **381 ms/page on one process (58× PyMuPDF)**. So it was run on a pre-registered random 300 of the Eval B articles, and every configuration was re-measured on those same 300 with its own index:
+
+| Configuration | Not intact (of 300) | R@1 | R@10 | MRR |
+|---|---|---|---|---|
+| PyMuPDF default | 61 (20.3%) | 0.967 | 0.990 | 0.977 |
+| PyMuPDF + both | 23 (7.7%) | 0.967 | 0.990 | 0.977 |
+| pdfminer.six | 64 (21.3%) | 0.963 | 0.990 | 0.974 |
+| pdfplumber | 237 (79.0%) | 0.710 | 0.730 | 0.719 |
+| **Docling** | **13 (4.3%)** | **0.987** | **0.997** | **0.991** |
+
+- **Docling vs PyMuPDF + both:** 3.3 points better (95% CI −6.3 to −0.3): better on 15 quotes, worse on 5.
+- **Part of that is discarding text** (inferred from what was observed). Docling drops page headers and footers by design, removing most "inserted text" failures. It also returns **13 zero-character pages where PyMuPDF reads text** (one has 1,968 characters), and 0.7% fewer characters overall. A Docling index cannot find that text at all.
+
+**Does de-hyphenation introduce new damage? Yes.** Measured two ways:
+
+| | De-hyphenation alone | Both settings |
+|---|---|---|
+| Quotes repaired (broken → intact) | 102 | 148 |
+| Quotes newly broken (intact → broken) | **8** | **8** |
+| Net | +94 | +140 |
+
+- **The 8 newly broken quotes:** 6 are real hyphens joined away (`decision-making`, `AI-VR`, `anti-PD-1`, `single-cell multi-omics`, `host-countries`, `meta-analysis`). The other 2 are chunk boundaries that moved because words were joined.
+- **Corpus-wide audit** ([results/stage2/dehyph_audit.json](results/stage2/dehyph_audit.json)): PyMuPDF's rule makes **105,904 joins** in the 1,836 articles with XML text. Of the 93,312 joins the XML can decide, **10,260 (11.0%) destroy a real hyphen**. The most common: `COVID-19` 109, `long-term` 69, `follow-up` 64, `meta-analysis` 61, `SARS-CoV` 53.
+  - For ordinary hyphens, **13.3%** of decided joins are wrong.
+  - For soft hyphens (U+00AD) it is 2 of 16,393. A soft hyphen is discretionary by definition, so joining it is safe.
+- **So:** the net effect on quotes is strongly positive, but de-hyphenation silently rewrites about 1 in 8 genuine compound words. A rule that always joins soft hyphens and checks hard ones against a vocabulary would keep most of the gain. Not tested here.
+
+**Characters per page** (full corpus, 21,974 pages): PyMuPDF (all settings), pdfminer and pdfplumber agree closely.
+
+| | Zero | < 50 | < 200 | < 500 | Median |
+|---|---|---|---|---|---|
+| PyMuPDF | 31 | 56 | 210 | 543 | 3,413 |
+| pdfminer | 30 | 72 | 212 | 544 | 3,409 |
+| pdfplumber | 30 | 54 | 199 | 498 | 3,493 |
+
+On the 300-article subsample (3,401 pages), Docling has **13 zero-character pages** where the others have 0, and a heavier low tail (p1 54 characters, against 171 for PyMuPDF).
+
+**Deviations from the pre-registration**, which is left as written:
+
+1. It says configuration B is "A + `TEXT_DEHYPHENATE`". **PyMuPDF 2.2 silently ignores that flag in `"blocks"` mode**; it is honoured only in `"text"` mode. B therefore applies MuPDF's de-hyphenation rule per block. That rule was verified identical (ignoring whitespace) to `get_text("text", flags=TEXT_DEHYPHENATE)` on 2,155 of 2,155 pages from three random samples, so B is PyMuPDF's de-hyphenation.
+2. It planned to freeze the classifier after held-out validation. It was frozen earlier, before the held-out cases were opened, which is stricter.
+
+**Files:**
+
+- [scripts/stage2/](scripts/stage2/): the extraction runner, the frozen classifier, review-set builder, validation, evaluation and the de-hyphenation audit.
+- [results/stage2/](results/stage2/): comparison, per-phrase categories and ranks, classifier validation, review sheets and the blind labels.
+- [results/stage2/not_intact_by_config.png](results/stage2/not_intact_by_config.png): the chart.
 
 ## Next
 

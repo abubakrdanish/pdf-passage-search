@@ -1,0 +1,10 @@
+{
+ "docling_minus_pymupdf_dehyph_fold_not_intact": [
+  -0.0333,
+  -0.0633,
+  -0.0033
+ ],
+ "docling_better": 15,
+ "docling_worse": 5,
+ "n": 300
+}

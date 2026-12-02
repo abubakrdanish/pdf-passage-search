@@ -33,5 +33,16 @@ step analyse   .venv/bin/python -I scripts/05_analyze.py data results
 .venv/bin/python -I scripts/06_ranking_eval.py data
 .venv/bin/python -I scripts/07_ranking_examples.py
 
+
+# Stage 2: extractor comparison (PREREGISTRATION_STAGE2.md). Classifier frozen: scripts/stage2/classifier.py.
+for c in pymupdf_default pymupdf_dehyph pymupdf_fold pymupdf_dehyph_fold pymupdf_sort pdfplumber pdfminer; do
+  .venv/bin/python -I scripts/stage2/extract.py "$c"
+done
+# Docling is ~58x slower per page than PyMuPDF: run on the pre-registered 300-article subsample only.
+.venv/bin/python -I scripts/stage2/extract.py docling --keys results/stage2/docling_subsample_keys.txt --workers 1
+.venv/bin/python -I scripts/stage2/validate_classifier.py
+.venv/bin/python -I scripts/stage2/evaluate.py
+.venv/bin/python -I scripts/stage2/dehyph_audit.py
+
 echo
-echo "Done. Metrics: results/metrics.json   Search: .venv/bin/python search/search.py --serve"
+echo "Done. Metrics: results/metrics.json, results/stage2/comparison.json   Search: .venv/bin/python search/search.py --serve"

@@ -1,0 +1,19 @@
+{
+ "articles_with_xml_text": 1836,
+ "joins_total": 105904,
+ "correct_join": 83052,
+ "wrong_join": 10260,
+ "neither": 12217,
+ "both": 375,
+ "wrong_join_share_of_decided": 0.11,
+ "by_hyphen_kind": {
+  "hyphen:both": 356,
+  "hyphen:correct_join": 66661,
+  "hyphen:neither": 10963,
+  "hyphen:wrong_join": 10258,
+  "soft_hyphen:both": 19,
+  "soft_hyphen:correct_join": 16391,
+  "soft_hyphen:neither": 1254,
+  "soft_hyphen:wrong_join": 2
+ }
+}
