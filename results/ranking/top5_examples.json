@@ -1,0 +1,1277 @@
+[
+ {
+  "query": "china",
+  "exact_hits": 2222,
+  "expanded_terms": [],
+  "before": [
+   {
+    "id": "PMC7097593.1_p188_c0",
+    "title": "67TH ASMS Conference on Mass Spectrometry and Allied Topics",
+    "pmcid": "PMC7097593",
+    "page": 188,
+    "score": 6.37,
+    "highlighted": [
+     "Chia",
+     "Chin",
+     "China",
+     "Ching"
+    ],
+    "page_chars": 5909,
+    "quality_weight": 0.9883
+   },
+   {
+    "id": "PMC7097593.1_p117_c2",
+    "title": "67TH ASMS Conference on Mass Spectrometry and Allied Topics",
+    "pmcid": "PMC7097593",
+    "page": 117,
+    "score": 5.94,
+    "highlighted": [
+     "Chia",
+     "Chin2",
+     "China"
+    ],
+    "page_chars": 5864,
+    "quality_weight": 0.9883
+   },
+   {
+    "id": "PMC7097593.1_p227_c4",
+    "title": "67TH ASMS Conference on Mass Spectrometry and Allied Topics",
+    "pmcid": "PMC7097593",
+    "page": 227,
+    "score": 5.6,
+    "highlighted": [
+     "Chin",
+     "Ching",
+     "Chiva"
+    ],
+    "page_chars": 13680,
+    "quality_weight": 0.9883
+   },
+   {
+    "id": "PMC11439942.1_p16_c7",
+    "title": "Quantification and sensitivity assessment of Chinese provincial ecological compensation in the perspective of carbon deficit redistribution",
+    "pmcid": "PMC11439942",
+    "page": 16,
+    "score": 4.29,
+    "highlighted": [
+     "Chin",
+     "China"
+    ],
+    "page_chars": 7099,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7118627.1_p3_c3",
+    "title": "Traditional Chinese Medicine treatment of COVID-19",
+    "pmcid": "PMC7118627",
+    "page": 3,
+    "score": 4.26,
+    "highlighted": [
+     "Chin",
+     "China"
+    ],
+    "page_chars": 4140,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC13116298.1_p20_c1",
+    "title": "Aroma Characteristics and Volatile Compound Transfer in Jasmine Tea During Scenting",
+    "pmcid": "PMC13116298",
+    "page": 20,
+    "score": 3.33,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 4951,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10020705.1_p1_c0",
+    "title": "Self-supervised contrastive learning using CT images for PD-1/PD-L1 expression prediction in hepatocellular carcinoma",
+    "pmcid": "PMC10020705",
+    "page": 1,
+    "score": 3.32,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3351,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11439942.1_p1_c2",
+    "title": "Quantification and sensitivity assessment of Chinese provincial ecological compensation in the perspective of carbon deficit redistribution",
+    "pmcid": "PMC11439942",
+    "page": 1,
+    "score": 3.28,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3492,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11547436.1_p18_c0",
+    "title": "20 (S)-Protopanaxadiol Alleviates DRP1-Mediated Mitochondrial Dysfunction in a Depressive Model In Vitro and In Vivo via the SIRT1/PGC-1α Signaling Pathway",
+    "pmcid": "PMC11547436",
+    "page": 18,
+    "score": 3.28,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3351,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7693506.1_p18_c3",
+    "title": "ZNF703 promotes tumor progression in ovarian cancer by interacting with HE4 and epigenetically regulating PEA15",
+    "pmcid": "PMC7693506",
+    "page": 18,
+    "score": 3.25,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 6662,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [
+   {
+    "id": "PMC13116298.1_p20_c1",
+    "title": "Aroma Characteristics and Volatile Compound Transfer in Jasmine Tea During Scenting",
+    "pmcid": "PMC13116298",
+    "page": 20,
+    "score": 3.33,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 4951,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10020705.1_p1_c0",
+    "title": "Self-supervised contrastive learning using CT images for PD-1/PD-L1 expression prediction in hepatocellular carcinoma",
+    "pmcid": "PMC10020705",
+    "page": 1,
+    "score": 3.32,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3351,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11439942.1_p1_c2",
+    "title": "Quantification and sensitivity assessment of Chinese provincial ecological compensation in the perspective of carbon deficit redistribution",
+    "pmcid": "PMC11439942",
+    "page": 1,
+    "score": 3.28,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3492,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11547436.1_p18_c0",
+    "title": "20 (S)-Protopanaxadiol Alleviates DRP1-Mediated Mitochondrial Dysfunction in a Depressive Model In Vitro and In Vivo via the SIRT1/PGC-1α Signaling Pathway",
+    "pmcid": "PMC11547436",
+    "page": 18,
+    "score": 3.28,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 3351,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7693506.1_p18_c3",
+    "title": "ZNF703 promotes tumor progression in ovarian cancer by interacting with HE4 and epigenetically regulating PEA15",
+    "pmcid": "PMC7693506",
+    "page": 18,
+    "score": 3.25,
+    "highlighted": [
+     "China"
+    ],
+    "page_chars": 6662,
+    "quality_weight": 1.0
+   }
+  ],
+  "literal": null
+ },
+ {
+  "query": "nuro",
+  "exact_hits": 0,
+  "expanded_terms": [
+   "nuro"
+  ],
+  "before": [
+   {
+    "id": "PMC7097593.1_p220_c2",
+    "title": "67TH ASMS Conference on Mass Spectrometry and Allied Topics",
+    "pmcid": "PMC7097593",
+    "page": 220,
+    "score": 4.07,
+    "highlighted": [
+     "Nuno"
+    ],
+    "page_chars": 13714,
+    "quality_weight": 0.9883
+   },
+   {
+    "id": "PMC5976230.1_p6_c3",
+    "title": "The secrets to successful nurse bedside shift report implementation and sustainability",
+    "pmcid": "PMC5976230",
+    "page": 6,
+    "score": 3.7,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5096,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC5976230.1_p6_c1",
+    "title": "The secrets to successful nurse bedside shift report implementation and sustainability",
+    "pmcid": "PMC5976230",
+    "page": 6,
+    "score": 3.65,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5096,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11558824.1_p11_c2",
+    "title": "Head nurse ethical competence and transformational leadership: a cross-sectional study",
+    "pmcid": "PMC11558824",
+    "page": 11,
+    "score": 3.64,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 7039,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11558824.1_p10_c4",
+    "title": "Head nurse ethical competence and transformational leadership: a cross-sectional study",
+    "pmcid": "PMC11558824",
+    "page": 10,
+    "score": 3.63,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5691,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC7097593.1_p220_c2",
+    "title": "67TH ASMS Conference on Mass Spectrometry and Allied Topics",
+    "pmcid": "PMC7097593",
+    "page": 220,
+    "score": 4.02,
+    "highlighted": [
+     "Nuno"
+    ],
+    "page_chars": 13714,
+    "quality_weight": 0.9883
+   },
+   {
+    "id": "PMC5976230.1_p6_c3",
+    "title": "The secrets to successful nurse bedside shift report implementation and sustainability",
+    "pmcid": "PMC5976230",
+    "page": 6,
+    "score": 3.7,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5096,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC5976230.1_p6_c1",
+    "title": "The secrets to successful nurse bedside shift report implementation and sustainability",
+    "pmcid": "PMC5976230",
+    "page": 6,
+    "score": 3.65,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5096,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11558824.1_p11_c2",
+    "title": "Head nurse ethical competence and transformational leadership: a cross-sectional study",
+    "pmcid": "PMC11558824",
+    "page": 11,
+    "score": 3.64,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 7039,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11558824.1_p10_c4",
+    "title": "Head nurse ethical competence and transformational leadership: a cross-sectional study",
+    "pmcid": "PMC11558824",
+    "page": 10,
+    "score": 3.63,
+    "highlighted": [
+     "Nurs"
+    ],
+    "page_chars": 5691,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [],
+  "literal": null
+ },
+ {
+  "query": "neuro",
+  "exact_hits": 229,
+  "expanded_terms": [],
+  "before": [
+   {
+    "id": "PMC9142772.1_p17_c3",
+    "title": "Efficacy and Safety of a Krabbe Disease Gene Therapy",
+    "pmcid": "PMC9142772",
+    "page": 17,
+    "score": 5.28,
+    "highlighted": [
+     "Neurol",
+     "Neuron"
+    ],
+    "page_chars": 4502,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7365779.1_p9_c4",
+    "title": "The antidepressant-like effects of Origanum majorana essential oil on mice through monoaminergic modulation using the forced swimming test",
+    "pmcid": "PMC7365779",
+    "page": 9,
+    "score": 5.14,
+    "highlighted": [
+     "Neuro",
+     "neuro",
+     "Neuron"
+    ],
+    "page_chars": 6595,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC8787554.1_p13_c0",
+    "title": "Expert consensus for in-hospital neurorehabilitation during the COVID-19 pandemic in low- and middle-income countries",
+    "pmcid": "PMC8787554",
+    "page": 13,
+    "score": 5.05,
+    "highlighted": [
+     "Neuro",
+     "Neurol"
+    ],
+    "page_chars": 5056,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC8787554.1_p13_c2",
+    "title": "Expert consensus for in-hospital neurorehabilitation during the COVID-19 pandemic in low- and middle-income countries",
+    "pmcid": "PMC8787554",
+    "page": 13,
+    "score": 5.05,
+    "highlighted": [
+     "Neuro",
+     "Neurol"
+    ],
+    "page_chars": 5056,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13598363.1_p6_c6",
+    "title": "Benign Uroandrological Ecosystem: A Thorough Overview from Single-Cell and Spatial Transcriptomics",
+    "pmcid": "PMC13598363",
+    "page": 6,
+    "score": 4.97,
+    "highlighted": [
+     "neuro",
+     "neuron"
+    ],
+    "page_chars": 6537,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC12106030.1_p6_c3",
+    "title": "Development and internal verification of nomogram for forecasting delirium in the elderly admitted to intensive care units: an analysis of MIMIC-IV database",
+    "pmcid": "PMC12106030",
+    "page": 6,
+    "score": 4.36,
+    "highlighted": [
+     "Neuro"
+    ],
+    "page_chars": 2432,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11525253.1_p15_c5",
+    "title": "Enhancing cognitive control of our decisions: Making the most of humor during the IGT in females and males",
+    "pmcid": "PMC11525253",
+    "page": 15,
+    "score": 4.3,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 6276,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13385017.1_p14_c6",
+    "title": "Intentional sadness contagion: Social bonding with neural decoupling",
+    "pmcid": "PMC13385017",
+    "page": 14,
+    "score": 4.04,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 6891,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4869443.1_p12_c1",
+    "title": "Voiding Dysfunction",
+    "pmcid": "PMC4869443",
+    "page": 12,
+    "score": 4.0,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 4080,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4869443.1_p12_c2",
+    "title": "Voiding Dysfunction",
+    "pmcid": "PMC4869443",
+    "page": 12,
+    "score": 4.0,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 4080,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [
+   {
+    "id": "PMC12106030.1_p6_c3",
+    "title": "Development and internal verification of nomogram for forecasting delirium in the elderly admitted to intensive care units: an analysis of MIMIC-IV database",
+    "pmcid": "PMC12106030",
+    "page": 6,
+    "score": 4.36,
+    "highlighted": [
+     "Neuro"
+    ],
+    "page_chars": 2432,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11525253.1_p15_c5",
+    "title": "Enhancing cognitive control of our decisions: Making the most of humor during the IGT in females and males",
+    "pmcid": "PMC11525253",
+    "page": 15,
+    "score": 4.3,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 6276,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13385017.1_p14_c6",
+    "title": "Intentional sadness contagion: Social bonding with neural decoupling",
+    "pmcid": "PMC13385017",
+    "page": 14,
+    "score": 4.04,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 6891,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4869443.1_p12_c1",
+    "title": "Voiding Dysfunction",
+    "pmcid": "PMC4869443",
+    "page": 12,
+    "score": 4.0,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 4080,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4869443.1_p12_c2",
+    "title": "Voiding Dysfunction",
+    "pmcid": "PMC4869443",
+    "page": 12,
+    "score": 4.0,
+    "highlighted": [
+     "Neuro",
+     "neuro"
+    ],
+    "page_chars": 4080,
+    "quality_weight": 1.0
+   }
+  ],
+  "literal": null
+ },
+ {
+  "query": "alzhiemer disease",
+  "exact_hits": 7806,
+  "expanded_terms": [
+   "alzhiemer"
+  ],
+  "before": [
+   {
+    "id": "PMC12687484.2_p10_c4",
+    "title": "Kidney Function, Alzheimer Disease Blood Biomarkers, and Dementia Risk in Community-Dwelling Older Adults",
+    "pmcid": "PMC12687484",
+    "page": 10,
+    "score": 8.56,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "diseases"
+    ],
+    "page_chars": 5974,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10578336.1_p8_c1",
+    "title": "Associations Between Plasma, Imaging, and Cerebrospinal Fluid Biomarkers with Driving Behavior and Cognitive Tests: Implications for Biomarker Usefulness",
+    "pmcid": "PMC10578336",
+    "page": 8,
+    "score": 8.52,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "Disease"
+    ],
+    "page_chars": 4781,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC3835624.1_p3_c3",
+    "title": "Current concepts in Alzheimer’s Disease: molecules, models and translational perspectives",
+    "pmcid": "PMC3835624",
+    "page": 3,
+    "score": 8.2,
+    "highlighted": [
+     "Alzheimer",
+     "alzheimer",
+     "Alzheimers",
+     "disease"
+    ],
+    "page_chars": 6550,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC12037525.1_p9_c3",
+    "title": "Leukocyte telomere attrition in cognitive decline: associations with APOE genotype and cardiovascular risk factors",
+    "pmcid": "PMC12037525",
+    "page": 9,
+    "score": 7.98,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "diseases"
+    ],
+    "page_chars": 9368,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10659470.1_p13_c1",
+    "title": "Temporal tau asymmetry spectrum influences divergent behavior and language patterns in Alzheimer`s disease",
+    "pmcid": "PMC10659470",
+    "page": 13,
+    "score": 7.82,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "Disease"
+    ],
+    "page_chars": 2724,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC10578336.1_p8_c1",
+    "title": "Associations Between Plasma, Imaging, and Cerebrospinal Fluid Biomarkers with Driving Behavior and Cognitive Tests: Implications for Biomarker Usefulness",
+    "pmcid": "PMC10578336",
+    "page": 8,
+    "score": 8.52,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "Disease"
+    ],
+    "page_chars": 4781,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC3835624.1_p3_c3",
+    "title": "Current concepts in Alzheimer’s Disease: molecules, models and translational perspectives",
+    "pmcid": "PMC3835624",
+    "page": 3,
+    "score": 8.2,
+    "highlighted": [
+     "Alzheimer",
+     "alzheimer",
+     "Alzheimers",
+     "disease"
+    ],
+    "page_chars": 6550,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10659470.1_p13_c1",
+    "title": "Temporal tau asymmetry spectrum influences divergent behavior and language patterns in Alzheimer`s disease",
+    "pmcid": "PMC10659470",
+    "page": 13,
+    "score": 7.82,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease",
+     "Disease"
+    ],
+    "page_chars": 2724,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC12687484.2_p10_c4",
+    "title": "Kidney Function, Alzheimer Disease Blood Biomarkers, and Dementia Risk in Community-Dwelling Older Adults",
+    "pmcid": "PMC12687484",
+    "page": 10,
+    "score": 7.58,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "disease"
+    ],
+    "page_chars": 5974,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11627409.1_p13_c1",
+    "title": "Comparison between DSQIID total / sub-item scores and plasma p-tau elevation in adults with Down’s syndrome",
+    "pmcid": "PMC11627409",
+    "page": 13,
+    "score": 7.57,
+    "highlighted": [
+     "Alzheimer",
+     "Alzheimers",
+     "Disease",
+     "disease"
+    ],
+    "page_chars": 4460,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [
+   {
+    "id": "PMC6201435.1_p6_c1",
+    "title": "Ischemia and No Obstructive Coronary Artery Disease (INOCA): What Is the Risk?",
+    "pmcid": "PMC6201435",
+    "page": 6,
+    "score": 2.19,
+    "highlighted": [
+     "Disease",
+     "disease"
+    ],
+    "page_chars": 2679,
+    "quality_weight": 0.9978
+   },
+   {
+    "id": "PMC13307328.1_p4_c0",
+    "title": "In Vitro Fertilization is Essential Healthcare for Patients With Rheumatic Disease",
+    "pmcid": "PMC13307328",
+    "page": 4,
+    "score": 2.14,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 3108,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4904685.1_p4_c0",
+    "title": "Impact of Intestinal Ultrasound on Classification and Management of Crohn's Disease Patients with Inconclusive Colonoscopy",
+    "pmcid": "PMC4904685",
+    "page": 4,
+    "score": 2.14,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 2684,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11915512.1_p13_c4",
+    "title": "Optimizing gRNA selection for high-penetrance F0 CRISPR screening for interrogating disease gene function",
+    "pmcid": "PMC11915512",
+    "page": 13,
+    "score": 2.12,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 4071,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13644619.1_p15_c0",
+    "title": "Salivary Extracellular Vesicle Proteome as a Molecular Bridge Between Periodontitis and Neurodegeneration: Mechanisms, Biomarkers, and Therapeutic Opportunities",
+    "pmcid": "PMC13644619",
+    "page": 15,
+    "score": 2.11,
+    "highlighted": [
+     "Disease",
+     "disease"
+    ],
+    "page_chars": 3343,
+    "quality_weight": 1.0
+   }
+  ],
+  "literal": [
+   {
+    "id": "PMC6201435.1_p6_c1",
+    "title": "Ischemia and No Obstructive Coronary Artery Disease (INOCA): What Is the Risk?",
+    "pmcid": "PMC6201435",
+    "page": 6,
+    "score": 2.19,
+    "highlighted": [
+     "Disease",
+     "disease"
+    ],
+    "page_chars": 2679,
+    "quality_weight": 0.9978
+   },
+   {
+    "id": "PMC13307328.1_p4_c0",
+    "title": "In Vitro Fertilization is Essential Healthcare for Patients With Rheumatic Disease",
+    "pmcid": "PMC13307328",
+    "page": 4,
+    "score": 2.14,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 3108,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4904685.1_p4_c0",
+    "title": "Impact of Intestinal Ultrasound on Classification and Management of Crohn's Disease Patients with Inconclusive Colonoscopy",
+    "pmcid": "PMC4904685",
+    "page": 4,
+    "score": 2.14,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 2684,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC11915512.1_p13_c4",
+    "title": "Optimizing gRNA selection for high-penetrance F0 CRISPR screening for interrogating disease gene function",
+    "pmcid": "PMC11915512",
+    "page": 13,
+    "score": 2.12,
+    "highlighted": [
+     "disease"
+    ],
+    "page_chars": 4071,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13644619.1_p15_c0",
+    "title": "Salivary Extracellular Vesicle Proteome as a Molecular Bridge Between Periodontitis and Neurodegeneration: Mechanisms, Biomarkers, and Therapeutic Opportunities",
+    "pmcid": "PMC13644619",
+    "page": 15,
+    "score": 2.11,
+    "highlighted": [
+     "Disease",
+     "disease"
+    ],
+    "page_chars": 3343,
+    "quality_weight": 1.0
+   }
+  ]
+ },
+ {
+  "query": "inferred secondary structures of transfer RNAs",
+  "exact_hits": 80004,
+  "expanded_terms": [],
+  "before": [
+   {
+    "id": "PMC10848854.1_p10_c0",
+    "title": "The complete mitochondrial genome of Hyotissasinensis (Bivalvia, Ostreoidea) indicates the genetic diversity within Gryphaeidae",
+    "pmcid": "PMC10848854",
+    "page": 10,
+    "score": 13.99,
+    "highlighted": [
+     "Inferred",
+     "of",
+     "RNAs",
+     "secondary",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 81,
+    "quality_weight": 0.9162
+   },
+   {
+    "id": "PMC3001068.1_p3_c1",
+    "title": "Selection of RNA aptamers that bind HIV-1 LTR DNA duplexes: strand invaders",
+    "pmcid": "PMC3001068",
+    "page": 3,
+    "score": 8.7,
+    "highlighted": [
+     "RNA",
+     "RNAs",
+     "secondary",
+     "structure"
+    ],
+    "page_chars": 5109,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC2528186.1_p6_c4",
+    "title": "The solution structure of the amino-terminal domain of human DNA polymerase ε subunit B is homologous to C-domains of AAA+ proteins",
+    "pmcid": "PMC2528186",
+    "page": 6,
+    "score": 8.55,
+    "highlighted": [
+     "of",
+     "secondary",
+     "structural",
+     "structure",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 5330,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC5769772.1_p2_c3",
+    "title": "RNA G-quadruplex secondary structure promotes alternative splicing via the RNA-binding protein hnRNPF",
+    "pmcid": "PMC5769772",
+    "page": 2,
+    "score": 8.09,
+    "highlighted": [
+     "of",
+     "RNA",
+     "secondary",
+     "structure",
+     "structures"
+    ],
+    "page_chars": 4354,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC5769772.1_p9_c3",
+    "title": "RNA G-quadruplex secondary structure promotes alternative splicing via the RNA-binding protein hnRNPF",
+    "pmcid": "PMC5769772",
+    "page": 9,
+    "score": 7.96,
+    "highlighted": [
+     "of",
+     "RNA",
+     "secondary",
+     "structure",
+     "structures"
+    ],
+    "page_chars": 5133,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC10848854.1_p10_c0",
+    "title": "The complete mitochondrial genome of Hyotissasinensis (Bivalvia, Ostreoidea) indicates the genetic diversity within Gryphaeidae",
+    "pmcid": "PMC10848854",
+    "page": 10,
+    "score": 15.81,
+    "highlighted": [
+     "Inferred",
+     "of",
+     "RNAs",
+     "secondary",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 81,
+    "quality_weight": 0.9162
+   },
+   {
+    "id": "PMC7512588.1_p5_c2",
+    "title": "Complex Behavior of Nano-Scale Tribo-Ceramic Films in Adaptive PVD Coatings under Extreme Tribological Conditions",
+    "pmcid": "PMC7512588",
+    "page": 5,
+    "score": 8.27,
+    "highlighted": [
+     "of",
+     "secondary",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 2976,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13044024.1_p1_c1",
+    "title": "Plant-derived extracellular vesicles in skin and bone tissue engineering: current status, challenges, and future perspectives",
+    "pmcid": "PMC13044024",
+    "page": 1,
+    "score": 7.02,
+    "highlighted": [
+     "of",
+     "RNAs",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 3674,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13732550.1_p3_c1",
+    "title": "Telomere‐to‐telomere genome assembly of the endangered Jacktree (Sinojackia xylocarpa Hu) reveals its centromeric landscape and evolutionary dilemma as a small population",
+    "pmcid": "PMC13732550",
+    "page": 3,
+    "score": 6.41,
+    "highlighted": [
+     "of",
+     "RNAs",
+     "transfer"
+    ],
+    "page_chars": 4666,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13793777.1_p9_c3",
+    "title": "Beyond MRL Compliance: Pesticide Residue Sources, Processing Effects, and Underexplored Food‐Chain Pathways",
+    "pmcid": "PMC13793777",
+    "page": 9,
+    "score": 6.24,
+    "highlighted": [
+     "inferred",
+     "transfer"
+    ],
+    "page_chars": 5457,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [
+   {
+    "id": "PMC10848854.1_p10_c0",
+    "title": "The complete mitochondrial genome of Hyotissasinensis (Bivalvia, Ostreoidea) indicates the genetic diversity within Gryphaeidae",
+    "pmcid": "PMC10848854",
+    "page": 10,
+    "score": 17.26,
+    "highlighted": [
+     "Inferred",
+     "of",
+     "RNAs",
+     "secondary",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 81,
+    "quality_weight": 0.9162
+   },
+   {
+    "id": "PMC7512588.1_p5_c2",
+    "title": "Complex Behavior of Nano-Scale Tribo-Ceramic Films in Adaptive PVD Coatings under Extreme Tribological Conditions",
+    "pmcid": "PMC7512588",
+    "page": 5,
+    "score": 8.27,
+    "highlighted": [
+     "of",
+     "secondary",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 2976,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13044024.1_p1_c1",
+    "title": "Plant-derived extracellular vesicles in skin and bone tissue engineering: current status, challenges, and future perspectives",
+    "pmcid": "PMC13044024",
+    "page": 1,
+    "score": 7.02,
+    "highlighted": [
+     "of",
+     "RNAs",
+     "structures",
+     "transfer"
+    ],
+    "page_chars": 3674,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13732550.1_p3_c1",
+    "title": "Telomere‐to‐telomere genome assembly of the endangered Jacktree (Sinojackia xylocarpa Hu) reveals its centromeric landscape and evolutionary dilemma as a small population",
+    "pmcid": "PMC13732550",
+    "page": 3,
+    "score": 6.41,
+    "highlighted": [
+     "of",
+     "RNAs",
+     "transfer"
+    ],
+    "page_chars": 4666,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC13793777.1_p9_c3",
+    "title": "Beyond MRL Compliance: Pesticide Residue Sources, Processing Effects, and Underexplored Food‐Chain Pathways",
+    "pmcid": "PMC13793777",
+    "page": 9,
+    "score": 6.24,
+    "highlighted": [
+     "inferred",
+     "transfer"
+    ],
+    "page_chars": 5457,
+    "quality_weight": 1.0
+   }
+  ],
+  "literal": null
+ },
+ {
+  "query": "heart",
+  "exact_hits": 2044,
+  "expanded_terms": [],
+  "before": [
+   {
+    "id": "PMC10637945.1_p6_c3",
+    "title": "C-kitpos cells in the human left atrial appendage",
+    "pmcid": "PMC10637945",
+    "page": 6,
+    "score": 5.7,
+    "highlighted": [
+     "Heart",
+     "heart",
+     "hearts"
+    ],
+    "page_chars": 4345,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10140852.1_p25_c0",
+    "title": "Automation and Optimization of Rat Heart Decellularization Using a Vibrating Fluid Column",
+    "pmcid": "PMC10140852",
+    "page": 25,
+    "score": 4.93,
+    "highlighted": [
+     "heart",
+     "hearts"
+    ],
+    "page_chars": 2210,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10140852.1_p1_c1",
+    "title": "Automation and Optimization of Rat Heart Decellularization Using a Vibrating Fluid Column",
+    "pmcid": "PMC10140852",
+    "page": 1,
+    "score": 4.63,
+    "highlighted": [
+     "heart",
+     "hearts"
+    ],
+    "page_chars": 3682,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC2952531.1_p9_c6",
+    "title": "Consecutive pharmacological activation of PKA and PKC mimics the potent cardioprotection of temperature preconditioning",
+    "pmcid": "PMC2952531",
+    "page": 9,
+    "score": 4.49,
+    "highlighted": [
+     "Heart",
+     "heart",
+     "hearts"
+    ],
+    "page_chars": 7360,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC10637945.1_p6_c2",
+    "title": "C-kitpos cells in the human left atrial appendage",
+    "pmcid": "PMC10637945",
+    "page": 6,
+    "score": 4.48,
+    "highlighted": [
+     "heart",
+     "hearts"
+    ],
+    "page_chars": 4345,
+    "quality_weight": 1.0
+   }
+  ],
+  "after": [
+   {
+    "id": "PMC7285252.1_p1_c2",
+    "title": "Orthotopic Heart Transplantation for Congenital Heart Disease with Dextrocardia: A Single-Center Clinic Experience",
+    "pmcid": "PMC7285252",
+    "page": 1,
+    "score": 3.36,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 3605,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7285252.1_p4_c4",
+    "title": "Orthotopic Heart Transplantation for Congenital Heart Disease with Dextrocardia: A Single-Center Clinic Experience",
+    "pmcid": "PMC7285252",
+    "page": 4,
+    "score": 3.34,
+    "highlighted": [
+     "heart"
+    ],
+    "page_chars": 4780,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4347210.1_p9_c1",
+    "title": "Acute Decompensated Heart Failure Update",
+    "pmcid": "PMC4347210",
+    "page": 9,
+    "score": 3.32,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 4677,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4347210.1_p9_c2",
+    "title": "Acute Decompensated Heart Failure Update",
+    "pmcid": "PMC4347210",
+    "page": 9,
+    "score": 3.28,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 4677,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC5575212.1_p8_c2",
+    "title": "Improvement of exercise tolerance in cardiopulmonary testing with sustained safety after regular training in outpatients with systolic heart failure (NYHA III) and an implantable cardioverter-defibrillator. Prospective 18-month randomized study",
+    "pmcid": "PMC5575212",
+    "page": 8,
+    "score": 3.25,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 4705,
+    "quality_weight": 1.0
+   }
+  ],
+  "exact": [
+   {
+    "id": "PMC7285252.1_p1_c2",
+    "title": "Orthotopic Heart Transplantation for Congenital Heart Disease with Dextrocardia: A Single-Center Clinic Experience",
+    "pmcid": "PMC7285252",
+    "page": 1,
+    "score": 3.36,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 3605,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC7285252.1_p4_c4",
+    "title": "Orthotopic Heart Transplantation for Congenital Heart Disease with Dextrocardia: A Single-Center Clinic Experience",
+    "pmcid": "PMC7285252",
+    "page": 4,
+    "score": 3.34,
+    "highlighted": [
+     "heart"
+    ],
+    "page_chars": 4780,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4347210.1_p9_c1",
+    "title": "Acute Decompensated Heart Failure Update",
+    "pmcid": "PMC4347210",
+    "page": 9,
+    "score": 3.32,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 4677,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC4347210.1_p9_c2",
+    "title": "Acute Decompensated Heart Failure Update",
+    "pmcid": "PMC4347210",
+    "page": 9,
+    "score": 3.28,
+    "highlighted": [
+     "Heart",
+     "heart"
+    ],
+    "page_chars": 4677,
+    "quality_weight": 1.0
+   },
+   {
+    "id": "PMC6201435.1_p1_c3",
+    "title": "Ischemia and No Obstructive Coronary Artery Disease (INOCA): What Is the Risk?",
+    "pmcid": "PMC6201435",
+    "page": 1,
+    "score": 3.25,
+    "highlighted": [
+     "Heart"
+    ],
+    "page_chars": 4324,
+    "quality_weight": 0.9978
+   }
+  ],
+  "literal": null
+ }
+]

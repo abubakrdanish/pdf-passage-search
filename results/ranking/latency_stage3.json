@@ -1,0 +1,222 @@
+{
+ "queries": 300,
+ "seed": 20261203,
+ "cache": "warm index, unseen queries (300 different warm-up queries per configuration)",
+ "prefix_chars": {
+  "min": 2,
+  "p50": 10.0,
+  "max": 30
+ },
+ "words_per_query": {
+  "1": 115,
+  "2": 130,
+  "3": 55
+ },
+ "examples": [
+  "Deci",
+  "four",
+  "whether",
+  "river surveys",
+  "with symp",
+  "Hand NJ",
+  "plume and to",
+  "two-piecewise re",
+  "Aldolase C EAAT4",
+  "articl",
+  "data and",
+  "threshold meth"
+ ],
+ "results": {
+  "suggest (as shipped), fuzzy on": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 7.0,
+    "max": 13,
+    "mean": 1.4
+   },
+   "server_ms": {
+    "p50": 2.9,
+    "p95": 9.2,
+    "max": 16.2,
+    "mean": 3.8
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "suggest (as shipped), fuzzy off": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 6.0,
+    "max": 13,
+    "mean": 1.3
+   },
+   "server_ms": {
+    "p50": 1.9,
+    "p95": 8.0,
+    "max": 14.7,
+    "mean": 2.8
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "full search, fuzzy on": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 2.0,
+    "max": 5,
+    "mean": 0.5
+   },
+   "server_ms": {
+    "p50": 2.3,
+    "p95": 4.1,
+    "max": 7.1,
+    "mean": 2.5
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "full search, fuzzy off": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 2.0,
+    "max": 4,
+    "mean": 0.4
+   },
+   "server_ms": {
+    "p50": 1.7,
+    "p95": 3.3,
+    "max": 5.6,
+    "mean": 1.9
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "browse one article (filter + page order)": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "mean": 0
+   },
+   "server_ms": {
+    "p50": 1.3,
+    "p95": 1.8,
+    "max": 3.9,
+    "mean": 1.3
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: title completion, fuzzy on": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 3,
+    "mean": 0.0
+   },
+   "server_ms": {
+    "p50": 0.6,
+    "p95": 0.9,
+    "max": 7.6,
+    "mean": 0.6
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: title completion, fuzzy off": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "mean": 0
+   },
+   "server_ms": {
+    "p50": 0.4,
+    "p95": 0.7,
+    "max": 1.9,
+    "mean": 0.5
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: passage prefix top-3, fuzzy on": {
+   "opensearch_ms": {
+    "p50": 1.0,
+    "p95": 4.0,
+    "max": 7,
+    "mean": 1.2
+   },
+   "server_ms": {
+    "p50": 2.0,
+    "p95": 5.1,
+    "max": 9.3,
+    "mean": 2.5
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: passage prefix top-3, fuzzy off": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 1.0,
+    "max": 3,
+    "mean": 0.2
+   },
+   "server_ms": {
+    "p50": 0.8,
+    "p95": 2.0,
+    "max": 4.4,
+    "mean": 1.0
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: did-you-mean (phrase suggester)": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 1,
+    "mean": 0.0
+   },
+   "server_ms": {
+    "p50": 0.4,
+    "p95": 0.9,
+    "max": 1.6,
+    "mean": 0.5
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: passage match top-10, fuzzy on": {
+   "opensearch_ms": {
+    "p50": 1.0,
+    "p95": 2.0,
+    "max": 11,
+    "mean": 0.8
+   },
+   "server_ms": {
+    "p50": 1.7,
+    "p95": 3.2,
+    "max": 13.7,
+    "mean": 1.9
+   },
+   "share_under_100ms_server": 1.0
+  },
+  "component: passage match top-10, fuzzy off": {
+   "opensearch_ms": {
+    "p50": 0.0,
+    "p95": 0.0,
+    "max": 0,
+    "mean": 0
+   },
+   "server_ms": {
+    "p50": 0.6,
+    "p95": 0.9,
+    "max": 1.3,
+    "mean": 0.7
+   },
+   "share_under_100ms_server": 1.0
+  }
+ },
+ "index_sizes": {
+  "pmc_passages": {
+   "docs": 86308,
+   "store_bytes": 119163408
+  },
+  "pmc_titles": {
+   "docs": 1924,
+   "store_bytes": 5955460
+  }
+ },
+ "hardware": "Apple M4, 24 GB RAM; OpenSearch 3.1.0 in Docker, 4 GB heap"
+}

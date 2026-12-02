@@ -242,6 +242,72 @@ This is a vanilla HTML/CSS/JS page with no build step or framework. It follows t
 - `search/bench_latency.py`, `search/latency.json`: the latency benchmark and its results.
 - `docs/screenshots/frontend_*.png`: screenshots.
 
+## Ranking: fuzziness as a fallback, extraction quality in the score
+
+This section supersedes the front end's "typo tolerance on by default" behaviour. Extraction, `pmc_passages`, Eval B and every number above are unchanged.
+
+**Why.** With typo tolerance always on, `china` ranked a conference-abstract index page first, matched on the surnames `Chia`, `Chin`, `Ching` and `Chiva`. `nuro` did the same with `Nuno` and `Nurs`. Fuzzy expansion matches rare terms, and BM25 scores rare terms highly. Separately, the extraction-quality badge did not affect ranking at all.
+
+**Change 1: fuzziness is a per-term fallback.**
+
+- A query term is expanded with `fuzziness: AUTO` (`prefix_length: 1`) only if it occurs exactly in **fewer than 3 passages** (`FUZZY_FALLBACK_MIN_HITS = 3` in [search/search.py](search/search.py)). Every other term is matched exactly, and a query with nothing to expand is the plain exact `match`, with the same scores as the published baseline.
+- **Why 3:** I tested 300 corpus words, each given one synthetic typo, against their 300 correct originals.
+  - At 3, **287 of 300** typos fall back and **8 of 300** correct words are fuzzed. Those 8 each occur in at most 2 passages, so exact search would show at most 2 results anyway.
+  - At 1 (zero hits only), 277 of 300 fall back. The 10 missed typos collide with *extraction debris*: words like `caried` and `emai` exist as tokens because PDF extraction broke real words.
+  - At 10, 27 of 300 correct words are fuzzed to catch 5 more typos.
+- **Per term, not per query.** Read literally, "expand only when the exact query returns fewer than N hits" never fires for multi-word queries. The default OR query for `alzhiemer disease` has 7,806 exact hits from `disease` alone, so the literal rule returns generic "disease" pages, while the per-term rule expands only `alzhiemer` and finds Alzheimer's papers. Both are measured below.
+- **Same rule in the dropdown.** The word being typed falls back only if fewer than 3 passages contain a word starting with it.
+- **Always visible.** When a query falls back, the page says so in one line, in both the dropdown and the results ("Typo tolerance expanded 'nuro' to similar spellings, because it occurs in fewer than 3 passages as typed").
+
+**Change 2: extraction quality multiplies the BM25 score.**
+
+```json
+{"function_score": {"query": <the query>,
+  "field_value_factor": {"field": "quality_weight", "factor": 1.0, "modifier": "none", "missing": 1.0},
+  "boost_mode": "multiply"}}
+```
+
+`quality_weight = 0.9 + 0.1 × min(1, page_chars / 500) × min(1, recognisable_share / 0.9)`
+
+- The weight runs from **0.90** (a page that extracted almost nothing, or an article that is mostly unrecognisable words) to **1.00** (a clean page).
+- 500 characters is the README's "sparse page" line, and 0.9 sits just below the corpus median recognisable share (0.95).
+- **4,623 of 86,308 passages (5.4%)** get a weight below 1, with a minimum of 0.901.
+- **Where the field lives:** to avoid touching the published index, it is on a **copy**, `pmc_passages_q` ([search/build_quality_index.py](search/build_quality_index.py)). The copy has the same mapping and ids, plus `page_chars`, `recognisable` and `quality_weight`, and is built from the same `passages.jsonl`, so its BM25 scores are identical. It cost **120.8 MB** of disk and **9 s** to build. `pmc_passages` is unchanged.
+
+**Measured on Eval B** (the same 1,000 phrases and the same hit rule; [scripts/06_ranking_eval.py](scripts/06_ranking_eval.py), output in [results/ranking/](results/ranking/)). Differences are from a paired bootstrap over queries (10,000 resamples, 95% interval):
+
+| Configuration | Recall@1 | Recall@10 | MRR | Queries expanded |
+|---|---|---|---|---|
+| 1. Exact BM25 (published) | 0.951 | 0.990 | 0.967 | 0 |
+| 2. Always fuzzy (front end as first shipped) | **0.854** | **0.970** | **0.899** | 1,000 |
+| 3. Per-term fuzzy fallback | 0.949 | 0.990 | 0.966 | 71 |
+| 4. Fallback + quality weighting (**shipped**) | 0.949 | 0.990 | 0.966 | 71 |
+| *Query-level fallback, instruction read literally* | 0.951 | 0.990 | 0.967 | 0 |
+| *Exact BM25 + quality weighting* | 0.951 | 0.990 | 0.967 | 0 |
+| *Fallback + 3× stronger weighting (0.70–1.00)* | 0.949 | 0.990 | 0.966 | 71 |
+
+- **Always-fuzzy was harmful, and measurably so.** Recall@1 fell 9.7 points (95% CI −11.7 to −7.7) and MRR fell 0.068: 128 queries got worse and 11 better. The typo tolerance shipped in the front-end stage cost ranking quality on ordinary queries.
+- **The fallback is indistinguishable from exact BM25** (R@1 −0.002, CI −0.005 to 0.000). Only 2 of 1,000 targets moved, each from rank 1 to 2, because a rare correct word (`normalisations`, `universitary`) occurs in fewer than 3 passages and was fuzzed. None of the 71 expansions improved a rank: the expanded terms are rare real words, names, German and Chinese text, and per-term fuzziness cannot rejoin a word split by a hyphen.
+- **The quality weighting does nothing measurable on Eval B.** It moved the target passage in **0 of 1,000** queries, even at 3× strength. It does reorder the top 10 in 31 of 1,000 queries, but never across the target. That is the expected null: with Recall@10 at 0.990, the target's BM25 lead is far larger than a 10% (or 30%) multiplier.
+
+**What Eval B cannot see: top 5 before and after.** "Before" is always-fuzzy; "after" is what ships now. Full tables in [results/ranking/top5_examples.md](results/ranking/top5_examples.md) ([scripts/07_ranking_examples.py](scripts/07_ranking_examples.py)).
+
+- **`china`:** before, the top 3 were conference-abstract index pages matched on `Chia`/`Chin`/`Ching`/`Chiva`. After, all 5 match `China` itself, with 2,222 exact hits and nothing expanded. Remaining issue: the top hit is now a reference list ("Standards Press of China: Beijing" repeated), which is a term-frequency problem these changes don't touch.
+- **`neuro`:** before, the top hit matched `Neurol`/`Neuron`; after, every result matches `Neuro`.
+- **`nuro`:** unchanged. It has 0 exact hits, so it still falls back, and fuzzy `nuro` still ranks `Nuno` and `Nurs` first. The fallback can't fix a term that genuinely needs fuzzing; the "did you mean neuro" line remains the remedy.
+- **`alzhiemer disease`:** after, it expands only `alzhiemer`, and the top 5 are Alzheimer's papers. The literal query-level rule returns generic "disease" pages.
+- **`inferred secondary structures of transfer RNAs`:** the answer sits on an **81-character figure page** (weight 0.916). It stays at #1 (score 15.81 against 8.27 for #2), so the weighting does not bury a poor page that holds the answer.
+- **`heart`, and the weighting in isolation:** with the fallback held fixed, weighting only swaps two passages tied at 3.25. On `figure legend` it lifts the one clean page from #3 to #1, ahead of 86-, 117- and 227-character figure pages. It breaks ties and does nothing else, which is what it was designed to do.
+
+**Latency** (same method as above, 300 unseen inputs; [results/ranking/latency_stage3.json](results/ranking/latency_stage3.json)):
+
+- **Suggestions:** server p50 2.9 ms, p95 9.2 ms. Up from 7.5 ms at p95, because of two extra small calls: term statistics, and a prefix count for the word being typed.
+- **Full search:** p50 2.3 ms, p95 4.1 ms.
+
+Both remain far under the 100 ms budget.
+
+**Screenshots:** [docs/screenshots/ranking_fallback_results_light.png](docs/screenshots/ranking_fallback_results_light.png), [docs/screenshots/ranking_fallback_dropdown_dark.png](docs/screenshots/ranking_fallback_dropdown_dark.png), [docs/screenshots/ranking_china_exact_light.png](docs/screenshots/ranking_china_exact_light.png).
+
 ## Next
 
 Embeddings are the obvious next project, and they inherit every one of these extraction defects. Cheaper first steps: turn on de-hyphenation, add ICU folding, and re-run this exact measurement.

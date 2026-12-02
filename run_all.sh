@@ -27,5 +27,11 @@ step analyse   .venv/bin/python -I scripts/05_analyze.py data results
 # Front end only: a separate 1,924-doc title index for autocomplete (pmc_passages untouched).
 .venv/bin/python -I search/build_titles_index.py data
 
+# Ranking stage: a copy of the passage index with an extraction-quality weight
+# (pmc_passages untouched), then the ranking comparison and before/after examples.
+.venv/bin/python -I search/build_quality_index.py data
+.venv/bin/python -I scripts/06_ranking_eval.py data
+.venv/bin/python -I scripts/07_ranking_examples.py
+
 echo
 echo "Done. Metrics: results/metrics.json   Search: .venv/bin/python search/search.py --serve"

@@ -11,6 +11,15 @@
   const dymEl = $("dym"), filterEl = $("filter"), filterTitle = $("filter-title"), emptyEl = $("empty");
   const DEBOUNCE_MS = 60, MIN_CHARS = 2;
   const fmt = (n) => (n == null ? "–" : Number(n).toLocaleString("en-US"));
+  // One line saying the results came from an expanded (fuzzy) query, and why.
+  function expandedLine(node, terms, minHits, short) {
+    if (!terms || !terms.length) { node.hidden = true; node.replaceChildren(); return; }
+    const words = terms.map((t) => "“" + t + "”").join(", ");
+    node.textContent = short
+      ? `Expanded to similar spellings: ${words} (under ${minHits} exact matches)`
+      : `Typo tolerance expanded ${words} to similar spellings, because ${terms.length > 1 ? "they occur" : "it occurs"} in fewer than ${minHits} passages as typed. Other words were matched exactly.`;
+    node.hidden = false;
+  }
 
   const state = { key: null, keyTitle: "", options: [], active: -1, lastSuggest: null, median: 3413 };
   let debounceTimer = 0, suggestCtl = null, suggestSeq = 0, searchCtl = null, searchSeq = 0;
@@ -21,6 +30,9 @@
     if (text != null) e.textContent = text;
     return e;
   };
+  // Created here (styled by the existing .dym class) so index.html and app.css stay unchanged.
+  const fallbackEl = el("p", "dym"); fallbackEl.id = "fallback"; fallbackEl.hidden = true;
+  dymEl.after(fallbackEl);
   const params = () => {
     const p = new URLSearchParams();
     if (state.key) p.set("key", state.key);
@@ -68,6 +80,9 @@
       opts.push(opt);
       frag.appendChild(node);
     };
+    if (d.expanded && d.expanded.length) {
+      const x = el("div", "dd-none"); expandedLine(x, d.expanded, d.fuzzy_min_hits, true); frag.appendChild(x);
+    }
     if (d.did_you_mean) {
       const n = el("div", "dd-opt dd-dym");
       n.append("Did you mean ");
@@ -190,15 +205,15 @@
       const a = el("a"); a.href = "#"; a.innerHTML = d.did_you_mean.html;
       a.addEventListener("click", (e) => { e.preventDefault(); input.value = d.did_you_mean.text; runSearch(d.did_you_mean.text); });
       dymEl.append(a, "?");
-      if (d.fuzzy && d.hits.length) dymEl.append(el("span", null, "  Showing close spellings of “" + d.q + "” meanwhile."));
       dymEl.hidden = false;
     } else dymEl.hidden = true;
+    expandedLine(fallbackEl, d.expanded, d.fuzzy_min_hits);
 
     if (state.key && !state.keyTitle && d.hits[0]) setFilter(state.key, d.hits[0].title);
     const total = fmt(d.total) + (d.total_is_lower_bound ? "+" : "");
     meta.textContent = d.hits.length
       ? `${total} matching passages · query ${d.took_ms} ms in OpenSearch · ${Math.round(d.server_ms)} ms server` +
-        (d.q && d.fuzzy ? " · typo tolerance on" : "") + (!d.q ? " · article in reading order" : "")
+        (d.q && d.quality_weighted ? " · extraction-quality weighted" : "") + (!d.q ? " · article in reading order" : "")
       : `No passages match “${d.q}”` + (state.key ? " in this article" : "") + (d.fuzzy ? "" : " (typo tolerance is off)");
 
     const frag = document.createDocumentFragment();

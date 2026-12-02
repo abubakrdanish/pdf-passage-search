@@ -15,6 +15,8 @@ Prefix matching:
             every term but the last is matched as a term, the last as a prefix
             (max 50 expansions). With typo tolerance on, it is OR-ed with a
             fuzzy `match` so a misspelt final word ("nuro") can still match.
+Ranking (stage 3): fuzziness is a per-term fallback (FUZZY_FALLBACK_MIN_HITS)
+  and BM25 is multiplied by an extraction-quality weight (pmc_passages_q).
 Typo tolerance: "fuzziness": "AUTO" (0 edits up to 2 chars, 1 for 3-5, 2 for
   6+), prefix_length 1 (the first letter must be right, which keeps expansion
   counts and wrong matches down). "Did you mean" uses the phrase suggester
@@ -43,6 +45,23 @@ ROOT = os.path.dirname(HERE)
 HL = {"encoder": "html", "pre_tags": ["<mark>"], "post_tags": ["</mark>"]}
 FUZZ = {"fuzziness": "AUTO", "prefix_length": 1}
 
+# Fuzziness is a fallback, decided per query term: a term is expanded with
+# fuzziness only if it occurs exactly in fewer than this many passages.
+# Chosen on 300 corpus words with one synthetic typo each and their 300 correct
+# originals: at 3, 287/300 typos fall back and 8/300 correct words are fuzzed
+# (each of those occurs in <= 2 of 86,308 passages, so exact search would show
+# at most 2 results anyway). At 1 (only zero-hit terms) 277/300 typos fall back:
+# the 10 lost are typos that collide with extraction debris ("caried", "emai").
+# At 10, 27/300 correct words would be fuzzed for 5 more typos caught.
+FUZZY_FALLBACK_MIN_HITS = 3
+
+# Extraction-quality weighting: BM25 x quality_weight, a field in [0.90, 1.00]
+# stored on the pmc_passages_q copy (search/build_quality_index.py). If that
+# index is absent the page falls back to plain BM25 on pmc_passages.
+QUALITY_INDEX = os.environ.get("PPS_QUALITY_INDEX", "pmc_passages_q")
+QUALITY_WEIGHTING = True
+RANK_INDEX = INDEX   # set by load_quality() to QUALITY_INDEX when available
+
 # ---------------------------------------------------------------- exact search
 def search(q, k=10):
     """The original search, unchanged: exact BM25 match, full passage highlighted."""
@@ -64,6 +83,12 @@ def search(q, k=10):
 # are missing the page still works, just without badges.
 PAGE_CHARS, ARTICLE, CORPUS = {}, {}, {}
 def load_quality():
+    global RANK_INDEX
+    try:
+        if QUALITY_WEIGHTING and os_.indices.exists(index=QUALITY_INDEX):
+            RANK_INDEX = QUALITY_INDEX
+    except Exception:
+        pass
     try:
         with open(os.path.join(ROOT, "data", "build", "pages.jsonl")) as fh:
             for line in fh:
@@ -116,6 +141,65 @@ def passage_query(q, fuzzy, prefix):
         return {"bool": {"should": [base, {"match": {"text": {"query": q, **FUZZ}}}]}}
     return base
 
+def term_stats(q):
+    """Analyzed query terms in order (repeats kept) and each term's exact
+    document frequency in the passage index. One termvectors call on an
+    artificial document, so the tokenisation is the index's own analyzer."""
+    tv = os_.termvectors(index=INDEX, body={"doc": {"text": q}, "term_statistics": True,
+                                            "field_statistics": False, "fields": ["text"]})
+    terms = tv.get("term_vectors", {}).get("text", {}).get("terms", {})
+    toks = sorted((tok["position"], t) for t, v in terms.items() for tok in v.get("tokens", []))
+    return [t for _, t in toks], {t: v.get("doc_freq", 0) for t, v in terms.items()}
+
+def fallback_query(q, fuzzy):
+    """Full-search query with fuzziness as a per-term fallback.
+    Returns (query, expanded_terms). With nothing to expand, the query is the
+    plain exact `match`, so scores are identical to the published baseline.
+    Otherwise each term is a `term` clause (exact, same BM25 as `match`) unless
+    it occurs in fewer than FUZZY_FALLBACK_MIN_HITS passages, in which case it
+    becomes a fuzzy `match` for that term alone."""
+    exact = {"match": {"text": q}}
+    if not fuzzy:
+        return exact, []
+    toks, df = term_stats(q)
+    expanded = sorted({t for t in toks if df.get(t, 0) < FUZZY_FALLBACK_MIN_HITS})
+    if not expanded:
+        return exact, []
+    return {"bool": {"should": [{"match": {"text": {"query": t, **FUZZ}}} if t in expanded
+                                else {"term": {"text": t}} for t in toks]}}, expanded
+
+def prefix_fallback_query(q, fuzzy):
+    """Dropdown query: exact match_bool_prefix (earlier words exact, last word as
+    a prefix), plus a fuzzy clause only for terms that fall back: complete
+    words with fewer than FUZZY_FALLBACK_MIN_HITS exact hits, and the word
+    being typed if fewer than that many passages contain a word starting with it."""
+    exact = {"match_bool_prefix": {"text": q}}
+    if not fuzzy:
+        return exact, []
+    toks, df = term_stats(q)
+    if not toks:
+        return exact, []
+    typing = not q.endswith(" ")
+    done, last = (toks[:-1], toks[-1]) if typing else (toks, None)
+    expanded = {t for t in done if df.get(t, 0) < FUZZY_FALLBACK_MIN_HITS}
+    if last is not None:
+        n = os_.count(index=INDEX, body={"query": {"prefix": {"text": last}}})["count"]
+        if n < FUZZY_FALLBACK_MIN_HITS:
+            expanded.add(last)
+    if not expanded:
+        return exact, []
+    return {"bool": {"should": [exact] + [{"match": {"text": {"query": t, **FUZZ}}} for t in sorted(expanded)]}}, sorted(expanded)
+
+def quality_weighted(query):
+    """BM25 x quality_weight (0.90-1.00). Needs the pmc_passages_q index."""
+    return {"function_score": {"query": query,
+                               "field_value_factor": {"field": "quality_weight", "factor": 1.0,
+                                                      "modifier": "none", "missing": 1.0},
+                               "boost_mode": "multiply"}}
+
+def ranked(query):
+    return quality_weighted(query) if RANK_INDEX == QUALITY_INDEX else query
+
 def with_filter(query, key):
     return {"bool": {"must": [query], "filter": [{"term": {"key": key}}]}} if key else query
 
@@ -152,11 +236,12 @@ def suggest(q, key=None, fuzzy=True):
     out = {"q": q, "titles": [], "passages": [], "did_you_mean": None, "took_ms": 0}
     if len(q) < 2:
         return out
+    pq, expanded = prefix_fallback_query(q, fuzzy)
     pbody = {"size": 3, "_source": ["key", "pmcid", "title", "page", "text"],
-             "query": with_filter(passage_query(q, fuzzy, prefix=True), key),
+             "query": ranked(with_filter(pq, key)),
              "highlight": {**HL, "fields": {"text": {"fragment_size": 160, "number_of_fragments": 1,
                                                      "no_match_size": 160}}}}
-    searches = [{"index": TITLES}, title_suggest_body(q, fuzzy), {"index": INDEX}, pbody]
+    searches = [{"index": TITLES}, title_suggest_body(q, bool(expanded)), {"index": RANK_INDEX}, pbody]
     if fuzzy:
         # Did-you-mean, plus a cheap check: does the text already match as an
         # exact prefix (all terms)? Half-typed words ("cirr") are not typos, so the dropdown
@@ -168,7 +253,7 @@ def suggest(q, key=None, fuzzy=True):
     out["took_ms"] = r.get("took", 0)
     tr, pr = r["responses"][0], r["responses"][1]
     exact = tr.get("suggest", {}).get("exact", [{}])[0].get("options", [])
-    fuzz = tr.get("suggest", {}).get("fuzzy", [{}])[0].get("options", []) if fuzzy else []
+    fuzz = tr.get("suggest", {}).get("fuzzy", [{}])[0].get("options", []) if expanded else []
     dym = None
     if fuzzy and r["responses"][3].get("hits", {}).get("total", {}).get("value", 0) == 0:
         dym = parse_dym(r["responses"][2], q)
@@ -194,6 +279,8 @@ def suggest(q, key=None, fuzzy=True):
                                 "passage_html": h.get("highlight", {}).get("text", [""])[0],
                                 "quality": quality(s["key"], s["page"], s["text"])})
     out["did_you_mean"] = dym
+    out["expanded"] = expanded
+    out["fuzzy_min_hits"] = FUZZY_FALLBACK_MIN_HITS
     out["server_ms"] = round((time.perf_counter() - t0) * 1000, 1)
     return out
 
@@ -202,15 +289,17 @@ def full_search(q, key=None, fuzzy=True, size=10):
     q = q.strip()[:500]
     if not q and not key:
         return {"q": q, "hits": [], "total": 0, "took_ms": 0, "did_you_mean": None}
+    expanded = []
     if q:
-        query, sort = passage_query(q, fuzzy, prefix=False), None
+        query, sort = fallback_query(q, fuzzy), None
+        query, expanded = query
     else:  # an article picked with no query: its passages in reading order
         query, sort = {"match_all": {}}, [{"page": "asc"}, {"chunk": "asc"}]
     body = {"size": size, "_source": ["key", "pmcid", "title", "page", "chunk", "text"],
-            "query": with_filter(query, key),
+            "query": ranked(with_filter(query, key)) if q else with_filter(query, key),
             "highlight": {**HL, "fields": {"text": {"number_of_fragments": 0}}}}
     if sort: body["sort"] = sort
-    searches = [{"index": INDEX}, body]
+    searches = [{"index": RANK_INDEX}, body]
     if q:
         searches += [{"index": INDEX}, dym_body(q)]
     r = os_.msearch(body=searches)
@@ -223,7 +312,9 @@ def full_search(q, key=None, fuzzy=True, size=10):
         hits.append({"id": h["_id"], "key": s["key"], "pmcid": s["pmcid"], "title": s["title"],
                      "page": s["page"], "score": round(h["_score"], 2) if h.get("_score") else None,
                      "passage_html": ph, "quality": quality(s["key"], s["page"], s["text"])})
-    return {"q": q, "key": key, "fuzzy": fuzzy, "hits": hits, "total": res["hits"]["total"]["value"],
+    return {"q": q, "key": key, "fuzzy": fuzzy, "expanded": expanded, "fuzzy_min_hits": FUZZY_FALLBACK_MIN_HITS,
+            "quality_weighted": RANK_INDEX == QUALITY_INDEX,
+            "hits": hits, "total": res["hits"]["total"]["value"],
             "total_is_lower_bound": res["hits"]["total"]["relation"] == "gte",
             "took_ms": res["took"], "did_you_mean": parse_dym(r["responses"][1], q) if q else None,
             "server_ms": round((time.perf_counter() - t0) * 1000, 1)}

@@ -1,0 +1,183 @@
+{
+ "queries": 1000,
+ "hit_rule": "same article and >= 80% of phrase tokens, top 100",
+ "fuzzy_fallback_min_hits": 3,
+ "table": {
+  "1 baseline (exact BM25, published)": {
+   "recall_at_1": 0.951,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9667,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 0
+  },
+  "2 always fuzzy (stage 2 as shipped)": {
+   "recall_at_1": 0.854,
+   "recall_at_10": 0.97,
+   "mrr_at_100": 0.8985,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 1000
+  },
+  "3 fuzzy as per-term fallback": {
+   "recall_at_1": 0.949,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9657,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 71
+  },
+  "4 fallback + quality weighting": {
+   "recall_at_1": 0.949,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9657,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 71
+  },
+  "x 3-literal: query-level fallback": {
+   "recall_at_1": 0.951,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9667,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 0
+  },
+  "x baseline + quality weighting": {
+   "recall_at_1": 0.951,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9667,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 0
+  },
+  "x fallback + strong weighting (0.70-1.00)": {
+   "recall_at_1": 0.949,
+   "recall_at_10": 0.99,
+   "mrr_at_100": 0.9657,
+   "queries": 1000,
+   "queries_with_fuzzy_expansion": 71
+  }
+ },
+ "paired_bootstrap_95": {
+  "2 always fuzzy (stage 2 as shipped)  minus  1 baseline (exact BM25, published)": {
+   "queries_rank_changed": 139,
+   "improved": 11,
+   "worsened": 128,
+   "recall_at_1": [
+    -0.097,
+    -0.117,
+    -0.077
+   ],
+   "recall_at_10": [
+    -0.02,
+    -0.03,
+    -0.011
+   ],
+   "mrr_at_100": [
+    -0.0682,
+    -0.0815,
+    -0.0548
+   ]
+  },
+  "3 fuzzy as per-term fallback  minus  1 baseline (exact BM25, published)": {
+   "queries_rank_changed": 2,
+   "improved": 0,
+   "worsened": 2,
+   "recall_at_1": [
+    -0.002,
+    -0.005,
+    0.0
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    -0.001,
+    -0.0025,
+    0.0
+   ]
+  },
+  "4 fallback + quality weighting  minus  3 fuzzy as per-term fallback": {
+   "queries_rank_changed": 0,
+   "improved": 0,
+   "worsened": 0,
+   "recall_at_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x 3-literal: query-level fallback  minus  1 baseline (exact BM25, published)": {
+   "queries_rank_changed": 0,
+   "improved": 0,
+   "worsened": 0,
+   "recall_at_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x baseline + quality weighting  minus  1 baseline (exact BM25, published)": {
+   "queries_rank_changed": 0,
+   "improved": 0,
+   "worsened": 0,
+   "recall_at_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "x fallback + strong weighting (0.70-1.00)  minus  3 fuzzy as per-term fallback": {
+   "queries_rank_changed": 0,
+   "improved": 0,
+   "worsened": 0,
+   "recall_at_1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "recall_at_10": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mrr_at_100": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "published_check": {
+  "recall_at_1": 0.951,
+  "recall_at_10": 0.99,
+  "mrr_at_100": 0.9666575091575091
+ }
+}
