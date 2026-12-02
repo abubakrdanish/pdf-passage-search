@@ -2,7 +2,7 @@
 
 **990 of 1,000 ten-word quotes from publishers' XML were found in the top 10 (Recall@10 0.990, Recall@1 0.951, MRR 0.967), searching 86,308 BM25 passages from 1,924 PubMed Central PDFs.**
 **But 213 of those 1,000 quotes (21.3%) did not survive PDF text extraction intact.** Most were line-end hyphenation (114) and ligatures (44); some glyph errors change meaning (`μg/ml` became `mg/ml`). BM25 papered over almost all of it: after manual review, **0 of the 10 misses were ranking failures**. 7 were extraction failures and 3 were text the PDF doesn't contain.
-**8 of 1,924 articles (0.4%) are effectively unsearchable** (7 image-only scans, 1 broken encoding). A further 89 (4.6%), mostly 19th- and early-20th-century scans, have no independent ground truth, so their text quality is only estimated.
+**7 of 1,924 articles (0.4%) are effectively unsearchable** (all image-only scans with no text layer). A further 89 (4.6%), mostly 19th- and early-20th-century scans, have no independent ground truth, so their text quality is only estimated.
 
 ![Failure categories](results/failure_categories.png)
 
@@ -79,7 +79,7 @@ In a random sample of 25 damaged-but-found cases, 20 of the original labels were
 
 | Level | Count | Share |
 |---|---|---|
-| **Articles with no usable text** (image-only scans with no text layer, or a broken font encoding) | **8 of 1,924** | **0.42%** (95% CI 0.21–0.82%) |
+| **Articles with no usable text** (image-only scans with no text layer; no article fell below the whole-article encoding threshold) | **7 of 1,924** | **0.36%** (95% CI 0.18–0.75%) |
 | **Quoted content that cannot be found** because of extraction or chunking (born-digital articles, Eval B) | **7 of 1,000** reviewed (9 automatic) | **0.7%** (0.3–1.4%) |
 | **Quotes that do not survive extraction verbatim**: wrong for exact-match, phrase search, highlighting, or citation checks that compare strings | **213 of 1,000** | **21.3%** (18.9–24.0%) |
 | Articles with **no independent ground truth** (no body text in the XML), mostly historical scans | 89 of 1,924 | 4.6% |
@@ -90,7 +90,7 @@ For scanned articles there is no ground truth, so their quality is estimated onl
 
 | Threshold | 0.5 | 0.7 | 0.8 | 0.85 |
 |---|---|---|---|---|
-| Articles | 1 | 5 | 15 | 27 |
+| Articles | 0 | 5 | 14 | 23 |
 
 The median is 0.94 for the 82 articles flagged as historical OCR and 0.95 for everything else, so PMC's OCR text layers are mostly usable.
 
@@ -103,6 +103,8 @@ The median is 0.94 for the 82 articles flagged as historical OCR and 0.95 for ev
 | 209 | 815 | 1,304 | 2,260 | 3,413 | 4,591 | 5,754 | 8,202 | 3,507 |
 
 The bad tail: **31 pages extract 0 characters, 56 pages extract fewer than 50, 210 fewer than 200 and 543 fewer than 500**. Not all of these are failures: figure-only pages and short final pages legitimately carry little text. Full histogram in [results/chars_per_page_hist.csv](results/chars_per_page_hist.csv).
+
+> **Erratum (2 Dec 2026).** An earlier version of this README said 8 articles (0.42%) were unsearchable and gave the recognisable-word counts as 1 / 5 / 15 / 27. Those came from an intermediate run. The final ground-truth fix changed the vocabulary behind the recognisable-word share, so one borderline article (exactly 0.500) no longer counts as garbled. The committed `results/metrics.json` and `results/articles.csv` were always correct: 7 articles (0.36%) and 0 / 5 / 14 / 23.
 
 ## Interpretation
 
@@ -174,6 +176,71 @@ Real searches over the real index:
 | `results/manual_review_misses.csv` | automatic vs reviewed label for each Eval B miss |
 | `results/articles.csv` | per-article pages, chars/page, recognisable-word share, licence |
 | `docs/legal.md` | source decision, robots.txt and terms, verbatim |
+
+## Front end: search-as-you-type
+
+```bash
+.venv/bin/python search/search.py --serve        # http://127.0.0.1:8765
+```
+
+This is a vanilla HTML/CSS/JS page with no build step or framework. It follows the system's light or dark setting and works at phone width. It is built on top of the measurement above and does not change it: extraction, the `pmc_passages` index, the evaluation and `results/` are untouched.
+
+**What it does.**
+
+- As you type, a dropdown offers matching article titles (choosing one filters the results to that article) and the top 3 passages with the match highlighted.
+- Input is debounced (60 ms). A newer request cancels the older one, and a sequence check means a slow older response can never overwrite a newer one.
+- The dropdown is fully keyboard-driven: ↑ ↓ to move, Enter to choose, Esc to close.
+- Each result shows the highlighted passage, the title, the PMCID (linked to PMC), the page, the BM25 score and the query time.
+- **Each result carries an extraction-quality badge** built from this project's own numbers: characters extracted from that page (under 500 is *sparse*, under 200 *poor*), the article's recognisable-word share, and the line-end hyphen breaks and ligature glyphs in the passage. The badge explains itself on hover or tap.
+- A corpus panel shows the figures from `results/metrics.json`.
+
+**Prefix approach.**
+
+| | Choice | Why |
+|---|---|---|
+| Titles | **Completion suggester** in a separate `pmc_titles` index (one input per word offset, so a prefix can start mid-title) | The fastest prefix structure (an in-memory FST) with native fuzzy prefixes, and the title set is tiny. It costs **5.96 MB** of disk (+5.0% on the 119 MB baseline), because each title is stored once per word offset. |
+| Passages | **`match_bool_prefix` on the existing `text` field**, no new index | Prefix-matches the last word (max 50 expansions) and needs 0 MB. `search_as_you_type` or edge n-grams over 86,308 passages would have duplicated the largest field several times over to save a few milliseconds the query doesn't need. |
+
+**Typo tolerance.**
+
+- Queries use `fuzziness: AUTO` with `prefix_length: 1`, which is on by default with a toggle on the page. `match_bool_prefix` never fuzzes the word being typed, so a fuzzy `match` is OR-ed in as well.
+- "Did you mean" uses the phrase suggester over the corpus vocabulary with `suggest_mode: missing`.
+- Tuned on 300 correctly spelt queries and 300 single-typo words drawn from the corpus: the default (`always`) proposed a change for **104 of 300 correct queries** (`minimum` → `maximum`, `Microbial` → `microbiol`), while `missing` proposed **0 of 300** and still fixed **227 of 300** typos (against 242 before).
+- In the dropdown a correction is offered only when the typed text matches nothing as a prefix, so a half-typed word (`cirr`) is never "corrected". On 300 realistic prefixes that gives 0 false corrections, down from 153.
+
+**Precision cost, observed.**
+
+- Fuzzy `nuro` now finds 476 passages instead of 0, but BM25 ranks rare expansions highest. The top 9 hits are `Nuno` (an author's name) and `Nurs` (a journal abbreviation), and the first `Neuro` hit is 10th.
+- The title completion likewise prefers "Nursing…" (it rewards the 3 shared letters in `nur`). The title dropdown avoids this by looking up titles for the corpus-based correction (`neuro`) first.
+- The "Did you mean **neuro**?" line is the fix for the passage results; it is shown, not applied silently.
+
+**Latency (measured).** 300 realistic inputs drawn from the corpus (1–3 words, the last cut mid-word for suggestions; 2–30 characters, median 10). Measured on queries the index had not seen, after 300 different warm-up queries. "Server" is the wall time of the Python endpoint, including the HTTP round trip to OpenSearch. Full table in [search/latency.json](search/latency.json); script [search/bench_latency.py](search/bench_latency.py).
+
+| Path | OpenSearch `took` p50 / p95 | Server p50 / p95 (max) |
+|---|---|---|
+| Suggestions, typo tolerance **on** (titles + 3 passages + did-you-mean) | 1.5 / 5.1 ms | **3.3 / 7.5 ms** (20.3) |
+| Suggestions, typo tolerance **off** | 0 / 2 ms | 1.9 / 3.9 ms (7.2) |
+| Full search, top 10, typo tolerance **on** | 2 / 4 ms | 4.0 / 6.1 ms (9.4) |
+| Full search, top 10, typo tolerance **off** | 1 / 1 ms | 3.1 / 4.2 ms (5.1) |
+
+- **Cost of typo tolerance:** roughly 2× server time on both paths, about +1.4 ms at p50 for suggestions and +0.9 ms for full search. That's real, but small next to the 100 ms budget.
+- **In the browser (measured)** across 39 dropdown updates, the time from the last keystroke to the updated dropdown on screen was **p50 76 ms, p95 80 ms**, of which 60 ms is the deliberate debounce. **This clears the ~100 ms "instant" bar.** With an 80 ms debounce it was p50 97 / p95 100 ms, right at the line, which is why it's 60.
+- **Cold start (observed, not benchmarked):** the very first queries after OpenSearch has been idle took 40–60 ms.
+- `took` is reported in whole milliseconds, so the sub-millisecond rows read as 0.
+- **Hardware:** Apple M4, OpenSearch 3.1.0 in Docker with a 4 GB heap.
+
+**Safety.**
+
+- Passage text reaches the page only through OpenSearch's highlighter with `encoder: html`, so corpus text is escaped and the only markup is the `<mark>` the highlighter adds. The did-you-mean HTML is escaped server-side except for `<em>`, and everything else is set as text.
+- The server sends a `Content-Security-Policy` allowing only same-origin scripts and styles, and binds to `127.0.0.1`.
+
+**Files.**
+
+- `search/search.py`: server, CLI and query paths. The CLI's default exact search is unchanged; add `--fuzzy` for typo tolerance.
+- `search/index.html`, `search/app.css`, `search/app.js`: the page.
+- `search/build_titles_index.py`: builds the title index.
+- `search/bench_latency.py`, `search/latency.json`: the latency benchmark and its results.
+- `docs/screenshots/frontend_*.png`: screenshots.
 
 ## Next
 

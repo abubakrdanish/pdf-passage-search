@@ -3,50 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>PDF Passage Search</title>
-<style>
-  :root { --bg:#fafaf9; --card:#ffffff; --ink:#191919; --ink2:#666666; --line:#e6e6e6; --accent:#257de0; --mark:#fff1a8; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#141414; --card:#1e1e1e; --ink:#efefef; --ink2:#9c9c9c; --line:#333; --accent:#338ced; --mark:#6b5a00; } }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: var(--ink2); font-size: 14px; margin: 0 0 20px; }
-  form { display:flex; gap:8px; }
-  input { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
-  button { font:inherit; padding:10px 16px; border:0; border-radius:8px; background:var(--accent); color:#fff; cursor:pointer; }
-  .meta { color: var(--ink2); font-size: 13px; margin: 14px 0 8px; }
-  .hit { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:10px 0; }
-  .title { font-weight:600; font-size:15px; }
-  .where { color:var(--ink2); font-size:13px; margin:2px 0 8px; }
-  .where b { color: var(--ink); font-weight:600; }
-  .passage { font-size:14.5px; overflow-wrap:anywhere; }
-  mark { background: var(--mark); color: inherit; padding: 0 1px; border-radius: 2px; }
-</style>
+<link rel="stylesheet" href="/app.css">
 </head>
 <body>
-<main>
-  <h1>PDF passage search</h1>
-  <p class="sub">BM25 over passages extracted from PubMed Central Open Access PDFs. Local OpenSearch, no models.</p>
-  <form id="f"><input id="q" placeholder="Search passages…" autofocus><button>Search</button></form>
-  <div class="meta" id="meta"></div>
-  <div id="out"></div>
-</main>
-<script>
-const f = document.getElementById('f'), q = document.getElementById('q');
-const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-async function run(text) {
-  const r = await fetch('/api/search?q=' + encodeURIComponent(text)); const d = await r.json();
-  document.getElementById('meta').textContent = d.hits.length ? `${d.total.toLocaleString()}${d.total_is_lower_bound ? "+" : ""} matching passages · ${d.took_ms} ms · top ${d.hits.length}` : 'No results';
-  // passage_html is HTML-encoded by OpenSearch (encoder: html); only <mark> tags are markup.
-  document.getElementById('out').innerHTML = d.hits.map(h => `
-    <div class="hit"><div class="title">${esc(h.title)}</div>
-    <div class="where"><b>${esc(h.pmcid)}</b> · page <b>${h.page}</b> · score ${h.score}</div>
-    <div class="passage">${h.passage_html}</div></div>`).join('');
-  history.replaceState(null, '', '?q=' + encodeURIComponent(text));
-}
-f.addEventListener('submit', e => { e.preventDefault(); if (q.value.trim()) run(q.value.trim()); });
-const init = new URLSearchParams(location.search).get('q'); if (init) { q.value = init; run(init); }
-</script>
+<div class="wrap">
+  <header class="top">
+    <h1>PDF passage search</h1>
+    <p class="lede">BM25 over passages extracted from PubMed Central Open Access PDFs. Every result says how well its page extracted.</p>
+  </header>
+
+  <div class="layout">
+    <main>
+      <div class="searchbar">
+        <div class="combo">
+          <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+          <input id="q" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Search 86,308 passages, or start typing a title"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dd">
+          <div id="dd" class="dropdown" role="listbox" aria-label="Suggestions" hidden></div>
+        </div>
+        <label class="toggle"><input id="fuzzy" type="checkbox" checked> Typo tolerance</label>
+      </div>
+
+      <div id="filter" class="filter" hidden>
+        <span>Within article:</span> <strong id="filter-title"></strong>
+        <button id="filter-clear" type="button" aria-label="Remove article filter">×</button>
+      </div>
+      <p id="dym" class="dym" hidden></p>
+      <p id="meta" class="meta" aria-live="polite"></p>
+
+      <div id="results"></div>
+
+      <section id="empty" class="empty">
+        <p>Try a query:</p>
+        <div class="examples">
+          <button type="button" data-q="tau propagation prion-like spread">tau propagation prion-like spread</button>
+          <button type="button" data-q="nuro inflammation">nuro inflammation <span class="hint">typo</span></button>
+          <button type="button" data-q="showed no significant differences in Ct values between">a quote whose PDF text is hyphenated</button>
+        </div>
+        <p class="keys">↑ ↓ to move through suggestions · Enter to choose · Esc to close</p>
+      </section>
+    </main>
+
+    <aside class="corpus" aria-labelledby="corpus-h">
+      <h2 id="corpus-h">What this corpus is</h2>
+      <dl id="stats" class="stats"></dl>
+      <div id="finding" class="finding"></div>
+      <h3>Result badges</h3>
+      <ul class="legend">
+        <li><span class="badge ok">Clean page</span> extracted normally</li>
+        <li><span class="badge defects">Text defects</span> hyphen breaks or ligature glyphs in this passage</li>
+        <li><span class="badge sparse">Sparse page</span> under 500 characters extracted</li>
+        <li><span class="badge poor">Poor extraction</span> under 200 characters, or mostly unrecognisable words</li>
+      </ul>
+      <p class="small">Hover or tap a badge for the actual numbers. Local OpenSearch, BM25, no models. Data: NLM / PubMed Central Open Access Subset.</p>
+    </aside>
+  </div>
+</div>
+<script src="/app.js"></script>
 </body>
 </html>

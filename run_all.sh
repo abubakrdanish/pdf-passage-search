@@ -24,5 +24,8 @@ step index     .venv/bin/python -I scripts/03_index.py data
 step evaluate  .venv/bin/python -I scripts/04_eval.py data
 step analyse   .venv/bin/python -I scripts/05_analyze.py data results
 
+# Front end only: a separate 1,924-doc title index for autocomplete (pmc_passages untouched).
+.venv/bin/python -I search/build_titles_index.py data
+
 echo
 echo "Done. Metrics: results/metrics.json   Search: .venv/bin/python search/search.py --serve"
