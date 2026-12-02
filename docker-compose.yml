@@ -1,0 +1,28 @@
+# Local, single-node OpenSearch for this experiment.
+# SECURITY PLUGIN IS DISABLED and the port is bound to localhost only.
+# This is fine for a laptop experiment. Do NOT copy this into production.
+services:
+  opensearch:
+    image: opensearchproject/opensearch:3.1.0
+    container_name: pps-opensearch
+    environment:
+      - discovery.type=single-node
+      - DISABLE_SECURITY_PLUGIN=true
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - bootstrap.memory_lock=true
+      - OPENSEARCH_JAVA_OPTS=-Xms4g -Xmx4g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    ports:
+      - "127.0.0.1:9200:9200"
+    volumes:
+      - pps-os-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+volumes:
+  pps-os-data:

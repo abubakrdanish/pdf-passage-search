@@ -1,0 +1,11 @@
+key,auto_category,reviewed_category,agrees,evidence_pdf_text
+PMC3335844.1,column_order,garbled:encoding,no,"mean6standard error 213.2461.24 (symbol font: ± extracted as 6, − as 2)"
+PMC7689022.1,garbled:ligature_or_unicode,garbled:ligature_or_unicode,yes,"signiﬁcant diﬀerences (U+FB01, U+FB00 ligatures); ranked 26"
+PMC7931187.1,garbled:ligature_or_unicode,garbled:ligature_or_unicode,yes,"two diﬀerent wavelengths"
+PMC13091169.1,column_order,not_in_pdf_text,no,"XML highlight bullet '• Sensory changes were associated with' does not appear in the PDF text"
+PMC2706855.1,no_text_layer,no_text_layer,yes,"image-only scan; 0 characters extracted from 12 pages"
+PMC7453870.1,not_in_pdf_text,not_in_pdf_text,yes,"XML list text '* death *' not found in the PDF text"
+PMC8497227.1,column_order,inserted_text,no,"the overall [running header: ESC Heart Failure 2021; 8: 3547-3556 DOI: ...] risk of bias in these investigations was low"
+PMC9266000.1,garbled:ligature_or_unicode,garbled:ligature_or_unicode,yes,"the ﬁndings from our research; ranked 15"
+PMC5529473.1,garbled:spacing,garbled:spacing,yes,"wereexposedtomodelingofsex-typedpreferencesbyadults, wheremalesandfemalesdemonstrated"
+PMC13662630.1,column_order,not_in_pdf_text,no,"XML 'There were no bleeding events observed.' vs PDF 'There were no post procedural complications.' (different text version)"

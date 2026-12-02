@@ -1,0 +1,4 @@
+matplotlib==3.11.2
+opensearch-py==3.2.0
+pymupdf==2.2
+requests==2.34.2

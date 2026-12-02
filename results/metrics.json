@@ -1,0 +1,166 @@
+{
+ "corpus": {
+  "pdfs": 1924,
+  "pages": 21974,
+  "passages_indexed": 86308,
+  "index_size_bytes": 119163408,
+  "pdf_bytes": 4607702867,
+  "articles_no_text_layer": 7,
+  "articles_garbled_encoding": 0,
+  "articles_effectively_unsearchable": 7,
+  "articles_effectively_unsearchable_share": 0.0036382536382536385,
+  "articles_effectively_unsearchable_wilson95": [
+   0.0018,
+   0.0075
+  ],
+  "historical_ocr_flag_in_metadata": 82,
+  "pages_lt_50_chars": 56,
+  "pages_lt_200_chars": 210,
+  "pages_lt_500_chars": 543
+ },
+ "eval_a_passage_phrase": {
+  "queries": 1000,
+  "recall_at_1": 0.914,
+  "recall_at_10": 0.984,
+  "mrr_at_100": 0.944767056446522,
+  "passages_skipped_no_qualifying_window": 24,
+  "non_rank1_breakdown": {
+   "miss@10:duplicate_text": 10,
+   "miss@10:genuine_retrieval:outranked_by_other_article": 6,
+   "rank2-10:duplicate_text": 17,
+   "rank2-10:genuine_retrieval:outranked_by_other_article": 16,
+   "rank2-10:genuine_retrieval:outranked_by_same_article": 37
+  },
+  "diagnostic_match_phrase": {
+   "found_anywhere_in_top_100": 0.997,
+   "recall_at_1": 0.971,
+   "recall_at_10": 0.989
+  },
+  "recall_at_1_wilson95": [
+   0.895,
+   0.9298
+  ],
+  "recall_at_10_wilson95": [
+   0.9742,
+   0.9901
+  ]
+ },
+ "eval_b_publisher_xml_phrase": {
+  "queries": 1000,
+  "recall_at_1": 0.951,
+  "recall_at_10": 0.99,
+  "mrr_at_100": 0.9666575091575091,
+  "phrase_intact_in_one_passage": 0.787,
+  "misses_at_10": 10,
+  "miss_breakdown": {
+   "column_order": 4,
+   "garbled:ligature_or_unicode": 3,
+   "no_text_layer": 1,
+   "not_in_pdf_text": 1,
+   "garbled:spacing": 1
+  },
+  "extraction_defect_breakdown_all_queries": {
+   "garbled:line_end_hyphenation": 114,
+   "garbled:ligature_or_unicode": 44,
+   "column_order": 17,
+   "inserted_text": 11,
+   "garbled:glyph_substituted_or_dropped": 10,
+   "garbled:spacing": 9,
+   "chunk_boundary:within_page": 5,
+   "no_text_layer": 1,
+   "not_in_pdf_text": 1,
+   "table_figure:table_row": 1
+  },
+  "articles_without_usable_xml_text_skipped": 45,
+  "units_skipped_no_qualifying_window": 10,
+  "recall_at_1_wilson95": [
+   0.9358,
+   0.9627
+  ],
+  "recall_at_10_wilson95": [
+   0.9817,
+   0.9946
+  ],
+  "unfindable_due_to_extraction_or_chunking": 0.009,
+  "unfindable_due_to_extraction_or_chunking_wilson95": [
+   0.0047,
+   0.017
+  ]
+ },
+ "chars_per_page": {
+  "percentiles": {
+   "p1": 209,
+   "p5": 815,
+   "p10": 1304,
+   "p25": 2260,
+   "p50": 3413,
+   "p75": 4591,
+   "p90": 5754,
+   "p99": 8202
+  },
+  "mean": 3507,
+  "pages": 21974,
+  "histogram": [
+   {
+    "lo": 0,
+    "hi": 1,
+    "pages": 31
+   },
+   {
+    "lo": 1,
+    "hi": 50,
+    "pages": 25
+   },
+   {
+    "lo": 50,
+    "hi": 200,
+    "pages": 154
+   },
+   {
+    "lo": 200,
+    "hi": 500,
+    "pages": 333
+   },
+   {
+    "lo": 500,
+    "hi": 1000,
+    "pages": 942
+   },
+   {
+    "lo": 1000,
+    "hi": 2000,
+    "pages": 3001
+   },
+   {
+    "lo": 2000,
+    "hi": 3000,
+    "pages": 4200
+   },
+   {
+    "lo": 3000,
+    "hi": 4000,
+    "pages": 5664
+   },
+   {
+    "lo": 4000,
+    "hi": 5000,
+    "pages": 3539
+   },
+   {
+    "lo": 5000,
+    "hi": 6000,
+    "pages": 2355
+   },
+   {
+    "lo": 6000,
+    "hi": 8000,
+    "pages": 1474
+   },
+   {
+    "lo": 8000,
+    "hi": 1000000000,
+    "pages": 256
+   }
+  ]
+ }
+}

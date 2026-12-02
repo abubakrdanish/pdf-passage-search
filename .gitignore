@@ -1,0 +1,23 @@
+# Corpus and derived data: never committed
+data/
+*.pdf
+*.tar.gz
+*.tgz
+
+# Extracted text and passages
+*.jsonl
+!results/*.jsonl
+
+# OpenSearch data volumes / indexes
+opensearch-data/
+os-data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
